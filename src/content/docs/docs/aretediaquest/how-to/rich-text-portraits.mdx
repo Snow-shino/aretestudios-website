@@ -1,0 +1,41 @@
+---
+title: "How to: Add Text Effects, Typewriter and Portraits"
+description: Make Arete DiaQuest lines feel alive with typewriter profiles, animated text effects, input icons and animated flipbook portraits.
+---
+
+:::note[Screenshot coming]
+A screenshot of animated text and a flipbook portrait in the dialogue box will appear here.
+:::
+
+## Give a character a voice with the typewriter
+
+1. Open the dialogue's **Dialogue Settings > Speakers** and select a speaker.
+2. Turn on its typewriter override and set reveal speed, punctuation pauses and optional letter audio.
+
+Settings resolve node override → speaker → dialogue → **Project Settings > Plugins > Arete DiaQuest**. Use speakers for personality and node overrides for one-off lines.
+
+## Animate words
+
+Type these tags in any line. They need the **Arete Dialogue Rich Text Block** (the prototype HUD uses it).
+
+```text
+I'm <wave>so happy</> to see you!
+<shake_scared>Did you hear that?</>
+That's <outburst>MINE</>!
+```
+
+Tags: `<wave>`, `<shake>`, `<shake_scared>`, `<rainbow>`, `<outburst>`. Tune them under **Text Effects** on the rich text block. Bold `<b>`, italic `<i>` and colored `<em color="#FFB347">` text work too. Effects don't nest.
+
+## Show button prompts in text
+
+1. Create an **Arete Input Icon Set** (Add > Arete DiaQuest).
+2. Add entries such as `Confirm` with keyboard/mouse and controller textures.
+3. Assign it to the rich text block and write `Press <input id="Confirm"/> to continue.`
+
+## Animated portraits
+
+1. Make a Paper2D flipbook for each emotion (by hand, or from Aseprite with the separate Ase2UE plugin).
+2. On the speaker, add emotions and assign their flipbooks.
+3. On a line, pick the emotion.
+
+In the game the dialogue box animates the flipbook. In your own widgets, use a **Flipbook Image** named `PortraitImage`, or an **Arete Flipbook Widget** named `PortraitFlipbookWidget`. The demo's `D_Example_Emotions` shows five emotions.

@@ -1,0 +1,52 @@
+---
+title: "How to: Use Conditions and Events"
+description: Step by step, make Arete DiaQuest dialogue and quests react to the game with conditions, and change the game with events.
+---
+
+:::note[Screenshot coming]
+A screenshot of conditions and events in the inspector will appear here.
+:::
+
+**Conditions** decide whether something can happen. **Events** make something happen. Lines, choices, alternate starts, quest nodes and the Quest Reporter all use the same ones.
+
+## Where to add them
+
+| On | Conditions | Events |
+| --- | --- | --- |
+| Line | *Only If* | *When It Begins*, *When It Is Said*, *When It Is Left* |
+| Choice | *Only Offered If* | *When Chosen* |
+| Alternate start | Its conditions | |
+| Quest step | *Also Needs* | *When Reached*, *When Finished* |
+| Branch | Yes / No conditions | |
+| Quest | | *When Started / Completed / Failed* |
+
+Select the card, find the list in the inspector, click **+** and pick the type.
+
+## Recipe: a choice the player can't afford
+
+1. On the choice "Buy the lantern (10 coins)", add the condition **Has Currency**: 10.
+2. In *When Chosen*, add **Take Currency** 10 and **Give Item** Lantern.
+
+## Recipe: remember a decision
+
+1. On the choice "I'll keep your secret.", add **Set Flag** `KeptSecret`.
+2. Later, on a line or alternate start, add **Has Flag** `KeptSecret`.
+
+Flags are saved with the game.
+
+## Recipe: track favor
+
+1. On kind choices, add **Change Number** `Favor.Neighbor` +1; on rude ones, -1.
+2. Offer a special line with the condition **Number** `Favor.Neighbor` at least 3.
+
+## Recipe: "not" a condition
+
+Every condition has **Invert (Not)**. Turn it on to pass when the condition is *not* met; the card reads "Not: ...". Use **All / Any / None Of** to combine several.
+
+## Recipe: only once
+
+Add **Only Once** to a reward line so it is said a single time. On the first line of a conversation, set its *Otherwise* to *Skip To Next Node*.
+
+## Your own
+
+Make an event or condition Blueprint from **Add > Arete DiaQuest**, or extend `UADQEvent` / `UADQCondition` in C++. The full list of built-in ones is in the [Node reference](../../node-reference/).

@@ -1,0 +1,40 @@
+---
+title: "How to: Organize Quests with the Quest Explorer"
+description: Use the Arete DiaQuest Quest Explorer to find, open, group, rename and check every quest in a project.
+---
+
+:::note[Screenshot coming]
+A screenshot of the Quest Explorer will appear here.
+:::
+
+## Open it
+
+Choose **Window > Arete DiaQuest > Quest Explorer**, or click **Explorer** in the quest editor's toolbar. Dock it beside the quest editor; Unreal remembers where. Right-click its tab to collapse it into the sidebar.
+
+## Find a quest
+
+Type in the search box. It matches the title, asset name, Quest ID and category. Click a quest to open it; click another and both stay open as tabs.
+
+## Group quests by category
+
+1. In **Project Settings > Plugins > Arete DiaQuest > Quest Editor**, add your categories (for example *Main*, *Side*, *Tutorial*).
+2. Open each quest's **Quest Settings** and pick its **Category**.
+3. In the Explorer, use the filter button to group by **Category**, by **Folder**, or not at all.
+
+## Read the markers
+
+| Marker | Means |
+| --- | --- |
+| Amber dot | The quest you are editing |
+| Green dot | Open in a tab |
+| Gray dot | Closed |
+| `*` | Unsaved changes |
+| Red triangle | Problems that stop it from starting, or a Quest ID shared with another quest |
+
+Before a release, scroll the list and clear every red triangle.
+
+## Rename, duplicate and copy IDs
+
+Right-click a quest for **Open**, **Save**, **Rename Asset** (F2), **Duplicate** (Ctrl+D), **Find in Content Browser** (Ctrl+B), **Copy Quest ID** and **New Quest**.
+
+Renaming never changes the Quest ID, so saved games still find the quest. A duplicate gets its own Quest ID.

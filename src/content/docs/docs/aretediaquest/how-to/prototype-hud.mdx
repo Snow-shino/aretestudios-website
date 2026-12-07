@@ -1,0 +1,38 @@
+---
+title: "How to: Use and Restyle the Prototype HUD"
+description: Show Arete DiaQuest dialogue and quests on screen with the prototype HUD, restyle it, or replace it with your own Widget Blueprints.
+---
+
+:::note[Screenshot coming]
+A screenshot of the prototype dialogue box and quest log in play will appear here.
+:::
+
+## Turn it on
+
+1. Open your game mode (or **World Settings > Game Mode Override**).
+2. Set **HUD Class** to **Arete DiaQuest HUD**.
+3. Press **Play** and talk to an NPC.
+
+You get the **Arete Prototype Dialogue Box** at the bottom (portrait, speaker, typed text, choices, continue arrow) and the **Arete Prototype Quest Log** in the top right. F5 saves and F9 loads. No Widget Blueprint is needed.
+
+## Restyle it
+
+1. Create a Blueprint class whose parent is **Arete DiaQuest HUD** (or a prototype widget).
+2. Change **Style**: background, outline color, width and corner radius, text colors and sizes, underline, hover and pressed colors.
+3. Adjust the box width, bottom margin and portrait size.
+4. Use your Blueprint as the HUD Class.
+
+A Blueprint child of a prototype widget that has its own Designer layout uses that layout instead, so the prototype is also a starting point.
+
+## Replace it with your own widgets
+
+1. Create a Widget Blueprint with the parent **Arete Dialogue Box Widget**.
+2. Add widgets with these names and they fill in by themselves: `DialogueTextBlock` (Arete Dialogue Rich Text), `SpeakerNameText`, `PortraitImage`, `ChoicePanel`, `ContinueHint`.
+3. Create a choice widget with the parent **Arete Dialogue Choice Widget**, containing `ChoiceButton` and `ChoiceText`, and set it as the box's *Choice Widget Class*.
+4. In your HUD Blueprint, set *Dialogue Widget Class* (and *Quest Log Widget Class*) to your widgets.
+
+The full name table and events are in [Showing dialogue on screen](../../dialogue-system/#showing-dialogue-on-screen).
+
+## Input
+
+Route your confirm input to the box's *Confirm*, and number keys or buttons to *Select Choice*. Keyboard, mouse and gamepad stay under your control.

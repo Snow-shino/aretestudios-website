@@ -96,3 +96,11 @@ starlight-menu-button button {
 #starlight__sidebar a[aria-current='page'] {
   color: var(--sl-color-black);
 }
+
+/* Asides: keep them dark to match the site theme. */
+.starlight-aside {
+  background: #0b1418;
+  color: var(--sl-color-gray-2);
+}
+.starlight-aside--note { border-color: #12e8d0; }
+.starlight-aside--note .starlight-aside__title { color: #12e8d0; }
