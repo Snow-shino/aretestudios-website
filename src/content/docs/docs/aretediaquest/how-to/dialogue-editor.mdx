@@ -1,0 +1,49 @@
+---
+title: "How to: Write a Dialogue"
+description: Step by step, write a branching conversation in the Arete DiaQuest dialogue editor with speakers, portraits, choices and alternate starts.
+---
+
+:::note[Screenshot coming]
+A screenshot of the dialogue editor will appear here.
+:::
+
+This guide builds a short conversation: a greeting, two choices, and a different greeting the second time you talk.
+
+## 1. Create the dialogue
+
+1. In the Content Browser, choose **Add > Arete DiaQuest > Arete Dialogue**. Name it, for example `D_Shopkeeper`.
+2. Double-click it. The editor has an outline on the left, cards in the middle, the inspector on the right, and a problems list at the bottom.
+
+## 2. Add a speaker
+
+1. Open **Dialogue Settings > Speakers** and add one.
+2. Set **Speaker ID** (`Shopkeeper`), a **display name**, and optionally a **portrait** (a texture or a Paper2D flipbook).
+3. Pick a **Graph Node Color**. Lines by this speaker are tinted with it, so long conversations are easy to scan.
+
+## 3. Write lines and choices
+
+1. Select **Start** and click **Add Line**. Type "Welcome! Looking for anything?"
+2. With the line selected, click **Add Choice** twice: "Show me your wares." and "Just looking."
+3. Select a choice and click **Add Line** to write the reply that follows it.
+4. A line with no outgoing connection ends the conversation.
+
+New cards are placed after the selected one and connected for you, and a new line keeps the previous speaker.
+
+## 4. Make something happen
+
+Select a line or choice and, in the inspector, add **events** (for example **Set Flag** or **Start Quest**) or **conditions** (*Only If* on a line, *Only Offered If* on a choice). See [How to: Use Conditions and Events](../conditions-events/).
+
+## 5. Greet returning players differently
+
+1. Click **Add Alternate Start** and drag its wire to a new line, "Back again?".
+2. In the inspector add the condition **Line Was Said**: Node ID = your first line, *Has Reached Play Count* 1.
+
+The next time the player talks, the alternate start wins. More patterns are in [Alternate starts](../../dialogue-system/#alternate-starts).
+
+## 6. Check the problems list
+
+The list at the bottom updates as you work. Click a row to jump to its card. When it says *No problems*, the dialogue is ready.
+
+## 7. Try it
+
+Put it on an actor with the **Talk** component ([How to: Connect a Level Without Code](../no-code-components/)) and press **Play**. The line being spoken is highlighted amber in the editor while the game runs.

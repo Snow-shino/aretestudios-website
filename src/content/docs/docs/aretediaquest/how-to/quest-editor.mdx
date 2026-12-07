@@ -1,0 +1,46 @@
+---
+title: "How to: Build a Quest"
+description: Step by step, build an Arete DiaQuest quest with steps, objectives, a branch, a stage and rewards.
+---
+
+:::note[Screenshot coming]
+A screenshot of the quest editor will appear here.
+:::
+
+This guide builds a quest: collect three herbs, then either deliver them or keep them.
+
+## 1. Create the quest
+
+1. Choose **Add > Arete DiaQuest > Arete Quest**. Name it, for example `AQ_HerbGathering`.
+2. Double-click it. It opens as **Start → Step → Complete**.
+3. Click empty space (or Start) and fill in the quest's title and description in the inspector.
+
+## 2. Give the step an objective
+
+1. Select the Step. Beside *Objectives*, click **+**, and choose **Collect Item** in the dropdown.
+2. Set the objective text ("Gather herbs"), the **Count** (3), and how the herb is recognized with **Match By**: Name `Herb`, or Asset if your herbs use a data asset.
+
+Any of the eleven objective types works the same way. See the [objective list](../../node-reference/#objectives).
+
+## 3. Add a choice of endings
+
+1. Drag from the Step's output to empty space and add a **Branch**.
+2. Give the Branch a condition, for example **Has Flag** `KeptHerbs`.
+3. Connect **No** to a new Step with a **Deliver Item** objective, then to **Complete**.
+4. Connect **Yes** to **Complete** too, or to **Failed** if keeping the herbs should fail the quest.
+
+## 4. Mark chapters with a Stage
+
+Add a **Stage** between steps and give it a name such as `Delivering`. Dialogue can check it with **Quest State** (Required Stage), and saves fall back to it if you later change the steps.
+
+## 5. Add rewards
+
+Select the Complete node (or the quest itself) and add events: **Give Item**, **Give Currency** or **Give Experience**. These go through your game's inventory and rewards. See [Blueprint and C++ integration](../../blueprint-cpp/#items-and-currency-quest-inventory).
+
+## 6. Start it
+
+Add **Start Quest** to a dialogue choice, or call *Start Quest* on the Arete Quest Subsystem. Then report what the player does with a [Quest Reporter](../../quest-reporter/).
+
+## 7. Check and test
+
+Red rows in the problems list stop a quest from starting; fix them first. In PIE the current step is amber. In the console, `ADQ.StartQuest /Game/Quests/AQ_HerbGathering.AQ_HerbGathering` and `ADQ.Report ItemCollected Herb 3` test it quickly.

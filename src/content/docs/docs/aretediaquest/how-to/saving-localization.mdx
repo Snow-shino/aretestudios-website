@@ -1,0 +1,43 @@
+---
+title: "How to: Save Progress and Translate Dialogue"
+description: Save and load Arete DiaQuest quest, dialogue and story progress, and translate dialogue and quests into other languages.
+---
+
+:::note[Screenshot coming]
+A screenshot of the localization workflow will appear here.
+:::
+
+## Save and load
+
+### The quick way
+
+Call **Save DiaQuest Progress** and **Load DiaQuest Progress** from your menu (they write to the save slot `DiaQuest` by default). The prototype HUD already does this on F5 and F9.
+
+### With your own save game
+
+Store these three in your save game and load all three:
+
+| Save | Load | Holds |
+| --- | --- | --- |
+| *Get Quest Save Data* | *Load Quest Save Data* | Quest progress and counted Event IDs |
+| *Get Dialogue Save Data* | *Load Dialogue Save Data* | Lines said, choices picked, conversations finished |
+| *Get Story Save Data* | *Load Story Save Data* | Flags, numbers and tags |
+
+Saves store IDs, so never change a Quest, Stage, Objective or node ID after release. Following (Follow event) is not saved; start it again after loading.
+
+## Translate dialogue
+
+All player-facing text in DiaQuest is `FText`, so it uses Unreal's own localization.
+
+1. On each dialogue, set **Dialogue ID** and **Localization Namespace** (and optionally a key prefix).
+2. Run **Apply Stable Localization Keys** on the dialogue. Every line, choice and speaker name gets a key such as `DialogueID.NodeID.Text`.
+3. Open **Tools > Localization Dashboard**. Add your languages, and add the folders that hold your dialogues and quests to the gather paths.
+4. Click **Gather Text**, then **Export Text**. Unreal writes one `.po` file per language.
+5. Translate the `.po` files (any PO editor works, and translators don't need Unreal).
+6. Click **Import Text**, then **Compile Text**.
+
+Run step 2 again after renaming IDs.
+
+:::note[Coming soon]
+Simpler localization tools for translators are being added to the plugin. This page will be updated with them when they are released.
+:::

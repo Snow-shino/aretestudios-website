@@ -1,0 +1,44 @@
+---
+title: "How to: Connect a Level Without Code"
+description: Use the Talk, Quest Reporter, Quest Area and Arete Dialogue Trigger components to connect Arete DiaQuest to a level with no Blueprint graphs.
+---
+
+:::note[Screenshot coming]
+A screenshot of the Talk and Quest Reporter components in the Details panel will appear here.
+:::
+
+Four pieces connect a level to dialogue and quests without writing Blueprint graphs.
+
+## An NPC that talks: Talk
+
+1. Select your NPC (any actor or character Blueprint).
+2. Add a **Sphere Collision** (radius about 250, collision *Overlap All Dynamic*), or use the capsule.
+3. Add the **Talk** component and set its **Dialogue**.
+4. Leave **Talk When** on **Player Touches**, or set **Manually** and call *Talk* from your own interact input.
+
+Talk gives the player a Dialogue Component if they don't have one, and only starts again after the player has stepped away.
+
+## A pickup or enemy that counts: Quest Reporter
+
+1. Add the **Quest Reporter** component to the actor.
+2. Set **Kind** (Item Collected, Actor Defeated, ...), **Report When** (Player Touches, Destroyed, Manually) and **Names** (for example `Herb`).
+3. For a pickup, turn on **Destroy After Report**.
+
+Full details: [Quest Reporter](../../quest-reporter/).
+
+## A place to reach: Quest Area
+
+1. **Place Actors**, search "Quest Area", and drop one in the level.
+2. Set its **Area ID** (for example `CatTree`) and scale its box.
+3. In the quest, use a **Reach Area** objective with Match By Name and the same ID.
+
+## A conversation that starts by walking in: Arete Dialogue Trigger
+
+1. Place an **Arete Dialogue Trigger** and scale its box.
+2. Set the dialogue, and optionally a speaker, a start line, *Only If* conditions and **Only Once**.
+
+Only Once is remembered in saved games.
+
+## Show it on screen
+
+Set your game mode's **HUD Class** to **Arete DiaQuest HUD**. See [How to: Use the Prototype HUD](../prototype-hud/).

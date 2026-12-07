@@ -1,0 +1,43 @@
+---
+title: "How to: Use GAS and AI Movement"
+description: Use Arete DiaQuest with the Gameplay Ability System, and make characters follow or walk somewhere from dialogue with built-in movement, a Behavior Tree or StateTree.
+---
+
+:::note[Screenshot coming]
+A screenshot of the AI Movement Bridge in the Details panel will appear here.
+:::
+
+Both are optional.
+
+## Gameplay Ability System
+
+The GAS conditions and events find the Ability System Component on the actor, its components, or its player state.
+
+**Recipe: a line only for strong players**
+
+1. On the line, add **Attribute (GAS)**: your strength attribute, at least 10.
+2. On a choice, add **Apply Gameplay Effect (GAS)** to buff the player, or **Grant Ability (GAS)** to teach a skill.
+
+**Recipe: stats from attributes**
+
+Add **GAS Player Stats** to the player's pawn, controller or player state. The **Stat** condition and **Change Stat** event then read and change attributes by name (`Health` or `MyAttributeSet.Health`). Map other names, such as `Level`, in *Stat Attributes*.
+
+Effects and abilities change on the server only.
+
+## A companion that follows
+
+1. Give the character an **AI Controller** (one is spawned if missing) and make sure the level has a **Nav Mesh Bounds Volume**.
+2. Add **Talk** with a dialogue whose choice "Follow me." runs **Follow**. By default the speaker follows the player.
+3. Add choices with **Stop Following** and **Move To** (an actor with an Actor Tag).
+
+The demo's `D_Example_FollowMe` and `D_Example_Companion` do exactly this.
+
+## Use your own AI instead
+
+Add **Arete AI Movement Bridge** to the character and pick a **Driver**:
+
+- **Built-in**: DiaQuest walks the character.
+- **Behavior Tree**: DiaQuest writes `MoveCommand`, `MoveTarget` and `MoveDistance` to the Blackboard.
+- **StateTree**: DiaQuest sends `DiaQuest.Movement.Follow`, `Stop` or `MoveTo` events. One state with the **Arete Movement Request** task is a whole companion.
+
+Details and example trees: [Actors and AI movement](../../blueprint-cpp/#actors-and-ai-movement).
