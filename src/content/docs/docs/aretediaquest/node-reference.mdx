@@ -1,0 +1,100 @@
+---
+title: Node Reference
+description: Every Arete DiaQuest dialogue card, quest node, objective type, event and condition, with what each one does.
+---
+
+Dialogue lines, choices, alternate starts and quests all use the same events and conditions. Add them in the inspector. A card shows what a single one does ("Give 2 x Bandage"); hover for a list. Anything unfinished appears in the problems list.
+
+## Dialogue cards
+
+| Card | Does |
+| --- | --- |
+| **Start** | Where the conversation begins when no alternate start passes |
+| **Alternate Start** | Begins somewhere else when its conditions pass; tried by priority. See [Alternate starts](../dialogue-system/#alternate-starts) |
+| **Line** | A speaker says one line. *Only If* conditions; events *When It Begins*, *When It Is Said* and *When It Is Left*; emotion, voice, auto-continue |
+| **Choice** | Something the player can say. *Only Offered If* conditions and *When Chosen* events |
+
+## Quest nodes
+
+| Node | Does |
+| --- | --- |
+| **Start** | Where the quest begins. Cannot be deleted or copied. Holds the quest's *When Started / Completed / Failed* events |
+| **Step** | One or more objectives, in any order. Optional objectives do not hold it up. *Also Needs* conditions; *If failed* output |
+| **Branch** | Yes when every condition passes, else No. Checked once, when reached |
+| **Stage** | A named chapter that dialogue can check. Passes through, or waits with *Wait Here* until Advance Quest or Set Quest Stage |
+| **Complete** | Ends the quest as completed |
+| **Failed** | Ends the quest as failed |
+
+Every node can run events *When Reached* and *When Finished*.
+
+## Objectives
+
+| Type | Done by | Settings |
+| --- | --- | --- |
+| **Go to Location** | Arriving in a level, or coming near an actor | Target, radius, require interaction |
+| **Reach Area** | Walking into a **Quest Area** | Area, time limit (running out fails it) |
+| **Collect Item** | Holding, or newly picking up, a number | Item, count, count existing, consume |
+| **Use Item** | Using it | Item, count |
+| **Deliver Item** | Interacting or talking with someone while carrying it | Item, count, recipient, take items |
+| **Interact With Actor** | Interacting | Actor, count |
+| **Talk to NPC** | Finishing a conversation that began after the step did | Dialogue or speaker, count |
+| **Defeat Enemy** | Kills | Enemy, count, credit (player, party, contributors) |
+| **Wait / Survive** | Seconds passing | Duration, only while, when not true (pause, restart, fail) |
+| **Custom Event** | *Report Custom Event* | Event name, count |
+| **Manual** | *Complete Objective*, or the Complete Quest Objective event | None |
+
+How each objective recognizes its target is set by [Match By](../quest-system/#match-by).
+
+## Events
+
+| Event | Does |
+| --- | --- |
+| **Start Quest** | Starts a quest, optionally at a Starting Stage. Never restarts one |
+| **Set Quest Stage** | Jumps a quest to a step or stage |
+| **Complete Quest Objective** | Completes (or fails) one objective |
+| **Complete Quest**, **Fail Quest** | Ends a quest |
+| **Change Quest** | Older all-in-one quest event; still works |
+| **Give Item**, **Take Item** | Through your game's Quest Inventory. Take removes nothing when there are too few |
+| **Give Currency**, **Take Currency** | The same for money |
+| **Set Flag** | Remembers a fact by name, in saved games |
+| **Change Number** | Adds to, subtracts from or sets a named number, in saved games: counters, favor (`Favor.Neighbor`), karma |
+| **Change Gameplay Tag** | Remembers a tag, in saved games (not the player's ability tags) |
+| **Play Sound**, **Play Animation** | On the speaker, the player, a participant or tagged actors; this machine only |
+| **Send Event to Actor** | The actor or a component implements **Event Receiver**, or has a custom event with that name and no inputs |
+| **Follow** | A character (the speaker by default) follows someone (the player by default) until told to stop; optionally teleports behind them when far |
+| **Stop Following** | Ends a Follow |
+| **Move To** | A character walks to an actor (found by Actor Tag by default) and stops following |
+| **Start Another Dialogue** | Now, or when this one ends, with the same people; optionally from a chosen line |
+| **Talk To Actor** | When this conversation ends, the player talks to another actor's Talk component (by Actor Tag by default), optionally with another dialogue or from a chosen line |
+| **Set Dialogue Completed**, **Mark Dialogue Node Played** | For returning to a conversation |
+| **Blueprint Callback** | A base for your own Blueprint event |
+| **Give Experience** | Through your game's **Quest Rewards** interface. An empty Track means the character |
+| **Give Custom Reward** | Through Quest Rewards: titles, recipes, unlocks, reputation |
+| **Change Stat** | Through your game's **Player Stats** interface. Negative takes. All or nothing |
+| **Apply Gameplay Effect (GAS)** | On an Ability System Component, at a level, with the speaker as instigator. Server only |
+| **Grant Ability (GAS)** | Gives an ability once. Server only |
+| **Send Gameplay Event (GAS)** | Triggers abilities that wait for the event tag |
+
+## Conditions
+
+Every condition has **Invert (Not)**. With it on, the condition passes when it is *not* met, and its card reads "Not: ...".
+
+| Condition | Passes when |
+| --- | --- |
+| **Quest State** | A quest is not started, active (optionally at a Required Stage), completed or failed |
+| **Has Item**, **Has Currency** | The player has at least this much |
+| **Has Flag**, **Has Gameplay Tag** | It was set |
+| **Number** | A named number is at least, at most or exactly a value. Unset numbers are 0 |
+| **Only Once** | The line was not said, or the choice not picked, this many times yet. On the first line, set *Otherwise* to Skip To Next Node |
+| **Line Was Said** | Another line was, or was not, said this often |
+| **Random Chance** | Rolled once per visit to a line, so choices do not flicker |
+| **All / Any / None Of** | Combines conditions, also nested |
+| **Dialogue Completed** | A dialogue was finished |
+| **Has Conversation Participant** | A Speaker ID has an actor in this conversation |
+| **Stat** | A Player Stats value is at least, at most or exactly a number ("Level at least 5"). False when the stat is unknown |
+| **Has Gameplay Tag (GAS)** | The actor's Ability System Component has all, any or none of the tags |
+| **Attribute (GAS)** | A GAS attribute compares to a number |
+
+## Your own
+
+Make Blueprint events, conditions and objectives from the Content Browser's **Arete DiaQuest** category, or extend `UADQEvent`, `UADQCondition` or `UADQObjective` in C++. See [Blueprint and C++ integration](../blueprint-cpp/#your-own-events-and-conditions).

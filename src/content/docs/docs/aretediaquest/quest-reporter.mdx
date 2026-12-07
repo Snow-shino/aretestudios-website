@@ -1,0 +1,55 @@
+---
+title: Quest Reporter Component
+description: Use the Arete DiaQuest Quest Reporter component to report pickups, enemies, levers and places to quest objectives without code.
+---
+
+**Quest Reporter** (`UADQQuestReporterComponent`) reports an actor to quests without code. Add it to a pickup, an enemy, a lever or a place, choose what kind of event it is, when to send it, and how objectives recognize it.
+
+## Settings
+
+| Setting | What it does |
+| --- | --- |
+| **Kind** | What happened, as objectives see it: Item Collected for a pickup, Actor Defeated for an enemy, and so on. Default: Item Collected |
+| **Report When** | **Player Touches** (this machine's player overlaps the actor; needs collision that generates overlaps), **Destroyed** (an enemy dying, a pickup taken) or **Manually** (only when *Send Report* is called) |
+| **Asset** | Optional. The item or enemy data asset this actor stands for, for objectives that Match By Asset. Empty means the actor itself, matched by class or tag |
+| **Names** | Optional. Names objectives can match with Match By Name, such as `Herb` |
+| **Tags** | Optional. Gameplay Tags objectives can match with Match By Gameplay Tag |
+| **Count** | How much one report counts. Default 1 |
+| **Count Once** | On by default. Counts this actor once per quest, also after a save and load, even if it reports again |
+| **Event ID** | Optional, used by Count Once. Empty means an ID made from the level and actor name, which is stable for actors placed in a level. Set it for spawned actors |
+| **Events On Report** | Events run when it reports, such as Set Flag, Give Item or Play Sound. The same events dialogue uses |
+| **Destroy After Report** | Destroys the actor after it reports, which makes a simple pickup. Ignored for Report When: Destroyed |
+
+Kinds available: Custom, Item Collected, Item Used, Item Delivered, Actor Defeated, Actor Interacted, Location Reached, Dialogue Completed.
+
+## Functions
+
+| Function | Returns |
+| --- | --- |
+| *Send Report* (Instigator) | Sends the report now and returns how many objectives advanced. Instigator is who did it; empty means this machine's player |
+| *Make Report* (Instigator) | The report *Send Report* would send |
+| *Get Effective Event ID* | The Event ID used for Count Once, or None |
+
+Events On Report run every time the component reports, whether or not an objective advanced.
+
+## Recipes
+
+### A herb pickup
+
+1. Make an actor with a mesh and a collision component that generates overlaps.
+2. Add **Quest Reporter**: Kind **Item Collected**, Report When **Player Touches**, Names `Herb`, **Destroy After Report** on.
+3. In the quest, add a **Collect Item** objective with Match By **Name**, Name `Herb`, and a count.
+
+### An enemy that counts when it dies
+
+1. Add **Quest Reporter** to the enemy: Kind **Actor Defeated**, Report When **Destroyed**.
+2. Either set *Asset* to the enemy's data asset and use Match By **Asset**, or leave it empty and use Match By **Class** in the **Defeat Enemy** objective.
+3. Enemies spawned at runtime get a new name each time, so give them an *Event ID* (for example a GUID made when they spawn), or turn **Count Once** off.
+
+### A lever from its own Blueprint
+
+1. Add **Quest Reporter**: Kind **Actor Interacted**, Report When **Manually**, Names `Lever`.
+2. In the lever's Blueprint, call *Send Report* when the player uses it.
+3. Add **Set Flag** to *Events On Report* if dialogue or a quest Branch should know which lever was pulled.
+
+The demo's herbs, dummies, levers and bell report themselves when touched; see [Example quest walkthroughs](../example-quests/).

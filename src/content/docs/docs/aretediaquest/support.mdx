@@ -1,0 +1,138 @@
+---
+title: Support
+description: Arete DiaQuest FAQ, troubleshooting, known issues, bug reports, feature requests and how to contact support.
+---
+
+## Frequently asked questions
+
+### Which Unreal Engine versions are supported?
+
+Unreal Engine **5.8**. The plugin is built and tested on the 5.8 launcher build.
+
+### Which platforms?
+
+Win64, Mac and Linux. Every module allows those three platforms.
+
+### Do I need C++?
+
+No. Everything can be authored and connected in Blueprint: the editors, the Talk, Quest Reporter and Quest Area components, the prototype HUD, and the Quest Inventory, Quest Rewards and Player Stats interfaces. C++ is available for your own events, conditions, objectives and game bridges.
+
+### Does it work in multiplayer?
+
+Not yet. Progress lives on the machine whose player makes it, and events run there. Nothing is replicated.
+
+### Does DiaQuest have its own inventory, XP or stats?
+
+No. It asks your game through the **Quest Inventory**, **Quest Rewards** and **Player Stats** interfaces. The demo's Example Inventory is for prototyping only. See [Blueprint and C++ integration](../blueprint-cpp/).
+
+### Do I need the Gameplay Ability System?
+
+No. The GAS conditions and events live in their own module. GAS is an engine plugin and DiaQuest enables it, so the module always loads, but projects that never use GAS only pay the engine module's load time.
+
+### Do I need Ase2UE for portraits?
+
+No. Any Paper2D flipbook or texture works as a portrait. Ase2UE is one optional way to make flipbooks from Aseprite files.
+
+### Can I use my own dialogue box?
+
+Yes. Make Widget Blueprints with the **Arete Dialogue Box Widget**, **Arete Dialogue Choice Widget** and **Arete Quest Journal Widget** parents, or restyle the prototype HUD. See [Showing dialogue on screen](../dialogue-system/#showing-dialogue-on-screen).
+
+### Can I localize dialogue?
+
+Yes. All player-facing text is `FText`, and **Apply Stable Localization Keys** gives every line, choice and speaker name a stable key for the Localization Dashboard.
+
+### I already use Arete Flipbook Widgets. Do I keep it?
+
+Remove the standalone plugin. DiaQuest ships the same modules under the same names, so existing widgets keep working.
+
+## Troubleshooting
+
+### The Arete DiaQuest category is missing from the Add menu
+
+Enable **Arete DiaQuest** in **Edit > Plugins** and restart the editor.
+
+### I can't find the demo map
+
+Turn on **Show Plugin Content** in the Content Browser's settings, then open `AreteDiaQuest Content/Examples/Maps/L_ADQ_ExampleDemo`.
+
+### Talking to an NPC does nothing
+
+- The NPC needs a collision volume that overlaps the player, and a **Talk** component with *Dialogue* set.
+- *Talk When* must be **Player Touches**, or call *Talk* yourself for Manually.
+- After a conversation, Talk only starts again once the player has stepped away.
+- If you use your own HUD, make sure the dialogue widget is bound to the player's Dialogue Component.
+- Call *Get Last Start Failure Reason* on the Dialogue Component to see why a start was refused.
+
+### The dialogue box never appears
+
+Set the game mode's **HUD Class** to **Arete DiaQuest HUD** (or a child of it), or add your own dialogue box widget and call *Bind To Dialogue Component*.
+
+### A quest will not start
+
+Open it and read the problems list: red problems stop a quest from starting. A quest that was ever started is never restarted. The Quest Explorer also marks a Quest ID that two quests share.
+
+### An objective does not advance
+
+- Check that the report's Kind matches the objective type (Item Collected for Collect Item, and so on).
+- Check **Match By**: the name, tag, class or asset must match what is reported.
+- An **Event ID** counts only once per quest. Reporting the same ID again does nothing; leave it empty to count every report.
+- Talk to NPC counts conversations that began after the step did. A conversation that starts the quest does not count unless you add **Complete Quest Objective**.
+- Try `ADQ.Report` and `ADQ.Quests` in the console.
+
+### Give Item, Give Experience or a Stat condition does nothing
+
+These need your game to answer through **Quest Inventory**, **Quest Rewards** or **Player Stats**. When nothing implements an interface, its events do nothing and log a warning, and Stat conditions are false.
+
+### An alternate start always wins
+
+It has no conditions. Add one; the problems list warns about this.
+
+### Follow or Move To does nothing
+
+The character needs an AI Controller (one is spawned if missing) and a navigation mesh. Without a path the character walks straight. With the AI Movement Bridge on Behavior Tree or StateTree, your tree must react to the Blackboard keys or StateTree events.
+
+### A packaged Blueprint-only game is missing the plugin
+
+When the plugin is in the project's `Plugins` folder rather than installed from Fab, add any C++ class to the project so the game is compiled with the plugin.
+
+## Known issues and limitations
+
+- **No replication.** Quest and dialogue progress is local to the machine whose player makes it.
+- **Following is not saved.** Start Follow again after loading.
+- **Play Sound** and **Play Animation** run on this machine only.
+- **Unreal Engine 5.8 only** for now. Older engine versions would need their own build and test.
+- Mac and Linux binaries come from Fab's own compile; local testing has been on Win64.
+- Text effects do not nest with each other or with `<b>` and `<i>`.
+- **Arete Input Icon Set** flipbook entries show their first frame inline.
+- **Arete Quest Map Widget** is a future-facing parent class with no built-in map yet.
+
+## Reporting a bug
+
+Please include:
+
+1. **Unreal Engine version** (for example 5.8.0) and whether it is the launcher or a source build.
+2. **Plugin version** (shown in **Edit > Plugins**; currently 1.3.1).
+3. **Platform** (Windows, macOS, Linux) and whether it happens in the editor, PIE, or a packaged build.
+4. **Steps to reproduce**, starting from a new project or the demo map if possible.
+5. **What you expected** and **what happened**.
+6. **Logs:** the project's `Saved/Logs/<ProjectName>.log` from the session where it happened. Search it for `DiaQuest` and `ADQ`.
+7. **Screenshots** of the dialogue or quest editor and its problems list, and the Details panel of the component involved.
+8. A small dialogue or quest asset that shows the problem, when you can share one.
+
+:::note[Placeholder]
+GitHub issue tracker: link to be added before release.
+:::
+
+## Feature requests
+
+Tell us what you are trying to build and what is missing. Include an example of the dialogue or quest you want to write; that helps more than a feature name.
+
+:::note[Placeholder]
+Feature request channel: link to be added before release.
+:::
+
+## Contact
+
+:::note[Placeholder]
+Support contact (email or community link): to be added before release.
+:::

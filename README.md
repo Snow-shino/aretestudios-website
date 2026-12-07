@@ -5,20 +5,24 @@ Static Astro + Starlight website for `plugins.snocrest.com`.
 ## Live Documentation
 
 - [Ase2UE Documentation](https://snow-shino.github.io/aretestudios-website/docs/ase2ue/)
-- [TileForge2D Documentation](https://snow-shino.github.io/aretestudios-website/docs/tileforge2d/)
+- [Arete DiaQuest Documentation](https://snow-shino.github.io/aretestudios-website/docs/aretediaquest/)
+
+TileForge2D is hidden from the catalog, navigation, docs sidebar and search for now. Its pages still build at `/plugins/tileforge2d` and `/docs/tileforge2d`.
 
 ## Routes
 
 - `/`
 - `/plugins`
 - `/plugins/ase2ue`
-- `/plugins/tileforge2d`
+- `/plugins/aretediaquest`
+- `/plugins/tileforge2d` (hidden)
 - `/docs/ase2ue/getting-started`
 - `/docs/ase2ue/importing`
 - `/docs/ase2ue/hitboxes-hurtboxes-sockets`
 - `/docs/ase2ue/faq`
 - `/docs/ase2ue/changelog`
-- `/docs/tileforge2d`
+- `/docs/aretediaquest` (and its pages: installation, quick-start, dialogue-system, quest-system, node-reference, blueprint-cpp, quest-reporter, event-ids, example-quests, best-practices, support, changelog)
+- `/docs/tileforge2d` (hidden)
 - `/docs/tileforge2d/quick-start`
 - `/docs/tileforge2d/tile-actors`
 - `/docs/tileforge2d/projection-modes`

@@ -33,15 +33,34 @@ export default defineConfig({
           ],
         },
         {
-          label: 'TileForge2D',
+          label: 'Arete DiaQuest',
           items: [
-            { label: 'Overview', slug: 'docs/tileforge2d' },
-            { label: 'Quick Start', slug: 'docs/tileforge2d/quick-start' },
-            { label: 'Tile Actors & Smart Tiles', slug: 'docs/tileforge2d/tile-actors' },
-            { label: 'Projection Modes', slug: 'docs/tileforge2d/projection-modes' },
-            { label: 'QA Checklist', slug: 'docs/tileforge2d/post-push-qa-pages' },
+            { label: 'Overview', slug: 'docs/aretediaquest' },
+            { label: 'Installation & Setup', slug: 'docs/aretediaquest/installation' },
+            { label: 'Quick Start', slug: 'docs/aretediaquest/quick-start' },
+            { label: 'Dialogue System', slug: 'docs/aretediaquest/dialogue-system' },
+            { label: 'Quest System', slug: 'docs/aretediaquest/quest-system' },
+            { label: 'Node Reference', slug: 'docs/aretediaquest/node-reference' },
+            { label: 'Blueprint & C++', slug: 'docs/aretediaquest/blueprint-cpp' },
+            { label: 'Quest Reporter', slug: 'docs/aretediaquest/quest-reporter' },
+            { label: 'Event IDs & Reporting', slug: 'docs/aretediaquest/event-ids' },
+            { label: 'Example Quests', slug: 'docs/aretediaquest/example-quests' },
+            { label: 'Best Practices', slug: 'docs/aretediaquest/best-practices' },
+            { label: 'Support', slug: 'docs/aretediaquest/support' },
+            { label: 'Changelog', slug: 'docs/aretediaquest/changelog' },
           ],
         },
+        // TileForge2D is hidden for now (pages still build; restore this group to show it again).
+        // {
+        //   label: 'TileForge2D',
+        //   items: [
+        //     { label: 'Overview', slug: 'docs/tileforge2d' },
+        //     { label: 'Quick Start', slug: 'docs/tileforge2d/quick-start' },
+        //     { label: 'Tile Actors & Smart Tiles', slug: 'docs/tileforge2d/tile-actors' },
+        //     { label: 'Projection Modes', slug: 'docs/tileforge2d/projection-modes' },
+        //     { label: 'QA Checklist', slug: 'docs/tileforge2d/post-push-qa-pages' },
+        //   ],
+        // },
         {
           label: 'DayNight2D',
           items: [

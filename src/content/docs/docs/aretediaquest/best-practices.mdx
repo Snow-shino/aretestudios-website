@@ -1,0 +1,59 @@
+---
+title: Best Practices and Common Workflows
+description: Habits and workflows for Arete DiaQuest projects - naming, IDs and saves, reporting, alternate starts, rewards, UI and localization.
+---
+
+## Naming and folders
+
+- Pick a prefix per asset type and keep it. The examples use `D_` for dialogues and `AQ_` for quests.
+- Keep the demo's `Examples/` folder as a reference. Copy what you need into your own folders rather than editing the originals.
+- Use the Quest Explorer's **Category** to group quests (main story, side quests, tutorials). Categories are set in **Project Settings > Plugins > Arete DiaQuest > Quest Editor**.
+
+## IDs are save data
+
+- Quest, Stage, Objective and node IDs are filled in for you and are what saves store. **Do not change or remove an ID after a quest has shipped.**
+- Renaming or moving an asset never changes its Quest ID, so this is safe at any time.
+- Give important steps a **Stage**. If a later update removes a step, saved progress continues from its Stage ID.
+- After renaming dialogue IDs, run **Apply Stable Localization Keys** again.
+
+## Report events, do not poll
+
+- Report what happened from the code that already knows it: a pickup's overlap, an enemy's death, an interaction. Use the **Quest Reporter** where you would otherwise write that graph.
+- Give one-time things an **Event ID** (`Forest.Chest_03`) so respawns and level reloads cannot count twice. Placed actors get one automatically from Count Once; spawned actors need one from you.
+- Call *Notify Inventory Changed* when items change, so Collect Item objectives that count held items stay correct.
+
+## Conversations that remember
+
+| Workflow | How |
+| --- | --- |
+| Greet differently while a quest runs | Alternate start, **Quest State** Active |
+| Thank the player once | Alternate start, **Quest State** Completed, higher priority than Active |
+| Give a reward only once | **Only Once** on the reward line |
+| Change a greeting after the first visit | Alternate start, **Line Was Said** with Has Reached Play Count 1 |
+| Remember a decision | **Set Flag**, then **Has Flag** in later conditions or a quest **Branch** |
+| Track favor or a counter | **Change Number** and the **Number** condition |
+| Let the start conversation count toward a Talk to NPC objective | Add **Complete Quest Objective** after **Start Quest** |
+
+Every alternate start should have a condition; the problems list warns when one has none, because it would always win.
+
+## Connect your game through interfaces
+
+- Implement **Quest Inventory**, **Quest Rewards** and **Player Stats** on the owners your game already has (inventory component, XP component, a game instance subsystem). DiaQuest never stores items, XP or stats itself.
+- Replace the demo's **Example Inventory (prototyping)** before shipping.
+- Change state only where your game has authority. DiaQuest progress is not replicated.
+
+## UI
+
+- Start with **Arete DiaQuest HUD** while you write content, then restyle it with **Style** or replace it with your own Widget Blueprints.
+- Create the dialogue widget once and let it bind to the Dialogue Component; do not create one per conversation.
+- Use the named widgets (`DialogueTextBlock`, `ChoicePanel`, `PortraitImage` and so on) to avoid wiring graphs.
+- Give character personality through **speaker** typewriter profiles; keep node overrides for unusual lines.
+
+## Keep the problems list empty
+
+The dialogue and quest editors show a live problems list. Red problems stop a quest from starting; yellow ones are warnings. Clear them before testing in PIE, and check the Quest Explorer for red triangles before a release.
+
+## Test quickly
+
+- `ADQ.StartQuest`, `ADQ.Report`, `ADQ.Quests`, `ADQ.Save` and `ADQ.Load` work in any non-Shipping build.
+- The plugin's automation tests run under `AreteDiaQuest.*` in the Session Frontend.

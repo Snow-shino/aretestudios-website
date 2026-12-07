@@ -1,0 +1,87 @@
+---
+title: Example Quest Walkthroughs
+description: Walk through the Arete DiaQuest demo map and its example quests and dialogues - collect, go to, defeat, multi-objective, branching and staged quest graphs.
+---
+
+The demo map ships inside the plugin at `/AreteDiaQuest/Examples/Maps/L_ADQ_ExampleDemo`. It uses only DiaQuest, engine content and its own assets. Turn on **Show Plugin Content**, open it and press **Play**.
+
+:::note
+This page describes the example content in version 1.3.1. More demo stations are planned, and this page will be updated when they ship.
+:::
+
+## What is in Examples
+
+| Folder | Contents |
+| --- | --- |
+| `Dialogue` | `D_Example_QuestGiver`, `D_Example_QuestBoard`, `D_Example_Emotions`, `D_Example_FollowMe`, `D_Example_Companion` |
+| `Quests` | `AQ_Example_CollectItem`, `AQ_Example_GoToLocation`, `AQ_Example_DefeatEnemy`, `AQ_Example_MultiObjective`, `AQ_Example_Branching`, `AQ_Example_QuestGraph` |
+| `Blueprints` | Guide, Quest Board, Herb, Dummy, left and right Levers, Bell, Companion and its AI controller, game mode, player controller, HUD |
+| `Items` | `DA_ADQ_Example_Herb`, `DA_ADQ_Example_Charm` (Example Item assets) |
+| `Portraits` | The Guide's emotion flipbooks: Neutral, Happy, Sad, Angry, Surprised |
+| `UI` | `WBP_ADQ_Example_DialogueBox`, `WBP_ADQ_Example_Choice`, `WBP_ADQ_Example_QuestLog` |
+| `AI` | `ST_ADQ_Example_Companion`, a one-state StateTree using Arete Movement Request |
+
+## 1. The Guide: collect three herbs
+
+**Assets:** `D_Example_QuestGiver`, `AQ_Example_CollectItem`, `BP_ADQ_Example_Herb`.
+
+1. Walk up to the Guide. The **Talk** component starts `D_Example_QuestGiver`, and the Guide's portrait animates from a flipbook.
+2. Continue to the offer and pick *Accept*. The choice's **Start Quest** event starts `AQ_Example_CollectItem`, and the quest log shows it.
+3. Pick up three of the five herbs. Each herb reports itself when touched (Item Collected, name `Herb`) and is added to the Example Inventory. The third herb completes the quest.
+4. Go back. An **alternate start** with **Quest State** (Completed) picks the reward line, which gives an example **Charm** item (**Give Item**) and 25 coins (**Give Currency**).
+5. Walk away and come back. **Only Once** stops a second reward; you get a farewell instead.
+
+Shows: Talk, alternate starts, Quest State, Start Quest, Collect Item, Give Item, Give Currency, Only Once.
+
+## 2. Go to a location
+
+**Asset:** `AQ_Example_GoToLocation`. Start it from the Quest Board.
+
+Walk into the clearing. Its **Quest Area** (Area ID `Clearing`) reports the location; reaching any other place does not count.
+
+## 3. Defeat two dummies
+
+**Asset:** `AQ_Example_DefeatEnemy`.
+
+Each dummy reports **Actor Defeated**. One dummy is not enough, and a herb does not count toward it. The second dummy completes the quest.
+
+## 4. Several objectives in one step
+
+**Asset:** `AQ_Example_MultiObjective`.
+
+One step holds two herbs, a dummy and an **optional** objective. Herbs alone are not enough; once the required objectives are done the quest completes, whether or not the optional one was.
+
+## 5. Branching on a flag
+
+**Asset:** `AQ_Example_Branching`.
+
+After a lever is pulled (**Interact With Actor**), a **Branch** checks the flag `LeverLeft`:
+
+- Without the flag, the quest takes the right path and ends in **Failed**.
+- With the flag, it takes the left path and waits for the bell. Ringing it reports the **Custom Event** `Bell`, which completes the quest.
+
+Shows: Branch, Has Flag, Failed, Custom Event.
+
+## 6. A staged quest graph
+
+**Asset:** `AQ_Example_QuestGraph`.
+
+Collecting two herbs moves the quest into its second act: it passes a **Stage**, and the current step becomes the dummy. Defeating the dummy completes the quest. The save records the current Stage ID, so progress survives changes to the graph.
+
+## 7. Portraits and emotions
+
+`D_Example_Emotions` shows the Guide's five emotion flipbooks in the dialogue box.
+
+## 8. Companions: Follow, Stop Following, Move To
+
+`D_Example_FollowMe` and `D_Example_Companion` show the movement events. The demo places two companions: one with the **Arete AI Movement Bridge** on **Built-in**, and one on **StateTree** with `BP_ADQ_Example_CompanionController` running `ST_ADQ_Example_Companion`.
+
+- *Follow me.* starts **Follow** (by default the speaker follows the player at 200 cm).
+- *Wait here.* runs **Stop Following**.
+- *Go to the clearing.* runs **Move To** an actor with the Actor Tag `Clearing`.
+
+To reuse `D_Example_FollowMe`, put a **Talk** component on any character with an AI Controller, set its Dialogue to this asset and Speaker ID to `Companion`, and give the character an overlap sphere (profile *OverlapOnlyPawn*) a little smaller than the follow distance, so a companion that catches up does not start the talk again.
+
+## Saving in the demo
+
+F5 saves and F9 loads through **Save DiaQuest Progress** and **Load DiaQuest Progress**.

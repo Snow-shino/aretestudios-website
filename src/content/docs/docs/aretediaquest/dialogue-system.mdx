@@ -1,0 +1,155 @@
+---
+title: Dialogue System
+description: Arete DiaQuest dialogue editor, alternate starts, starting conversations, conversation context, typewriter profiles, dialogue widgets, rich text effects and localization.
+---
+
+A conversation is an **Arete Dialogue** asset (the examples name them `D_...`). At runtime an **ADQ Dialogue Component** plays it, and widgets show it.
+
+## The dialogue editor
+
+Create one with **Add > Arete DiaQuest > Arete Dialogue** and double-click it. The layout matches the [quest editor](../quest-system/): outline on the left, cards in the middle, inspector on the right, and a live problems list below. Click an outline row or a problem to go to its card.
+
+| Card | Shows |
+| --- | --- |
+| Start / Alternate Start | Where the conversation begins; an alternate's priority and conditions |
+| Line | Speaker, portrait, text, and chips for emotion, voice, movement, auto-continue, conditions, events, and where the conversation ends |
+| Choice | What the player can say |
+
+- **Add Line** and **Add Choice** put the new card after the selected one and connect it. A new line keeps the selected line's speaker. Adding choices keeps the line selected, so you can add several in a row.
+- **Speakers** live in **Dialogue Settings > Speakers**: Speaker ID, display name, portrait, emotions, and *Graph Node Color*. The color tints the card's top line, the speaker's name, its outline dot and the wires out of it.
+- **Portraits:** a card shows the emotion's flipbook or portrait, else the speaker's. In the editor flipbooks show their first frame; in the game the dialogue box animates them.
+- **While playing,** the line being spoken is amber and the wires into it move.
+- Opening a dialogue never rewrites it. Changing the graph, or saving, stores its links.
+
+Portraits from Aseprite are optional: import an `.aseprite` file with the separate Ase2UE plugin, or any tool that makes Paper2D flipbooks, then assign the flipbook to the speaker's emotion. DiaQuest does not depend on Ase2UE.
+
+## Alternate starts
+
+An alternate start begins the conversation somewhere else when its conditions pass. Click **Add Alternate Start**, give it a priority, add conditions in the inspector, and drag its wire to a line.
+
+When the player talks:
+
+1. Alternate starts are tried from the highest priority down. Equal priorities keep their order in the dialogue.
+2. The first whose conditions pass, **and** whose target line's own *Only If* conditions pass, is used.
+3. If none pass, **Start** is used.
+
+| Want | Conditions on the alternate start |
+| --- | --- |
+| A different greeting while a quest is running | *Quest State*: the quest, Active |
+| Thanks once the quest is done | *Quest State*: Completed, with a higher priority than the Active one |
+| A short greeting after the first talk | *Line Was Said*: Node ID = the first line, *Has Reached Play Count*, 1 |
+| Something new after the third visit | *Line Was Said*: a line said every visit, *Has Reached Play Count*, 3 |
+
+The problems list catches an unconnected start and a *Line Was Said* with no Node ID or naming a missing line. It warns when an alternate start has no conditions, because it would always win. Saves keep what was said, so a loaded game picks the same start.
+
+Example: `/AreteDiaQuest/Examples/Dialogue/D_Example_QuestGiver`.
+
+## Starting a conversation
+
+| Way | How |
+| --- | --- |
+| **Talk** component | Add it to an NPC with a collision volume. *Talk When* Player Touches starts the dialogue on overlap (and again only after the player steps away); Manually waits for you to call *Talk*. It gives the player a Dialogue Component if they have none |
+| **Arete Dialogue Trigger** | A box placed in the level that starts a dialogue when the player walks in. Optional speaker, start line, *Only If* conditions and *Only Once* (remembered in saved games with a Done Flag). Call *Trigger* from Blueprint to fire it |
+| **ADQ Dialogue Component** | Call *Start Dialogue* (dialogue asset and speaker actor), or *Start Dialogue With Participants* for group conversations |
+| Events | **Start Another Dialogue** and **Talk To Actor** chain conversations |
+
+**Start at a line:** the Dialogue Component's *Set Next Start Node*, the Talk component's *Talk* (Start At Node), **Start Another Dialogue** and **Talk To Actor** can begin at a line's Node ID instead of the start.
+
+### Driving the conversation
+
+The **ADQ Dialogue Component** exposes, among others: *Advance Dialogue*, *Select Choice*, *Complete Current Line*, *End Dialogue*, *Is Dialogue Active*, *Is Line Typing*, *Is Waiting For Choice*, *Is Waiting For Continue*, *Get Presented Choices*, *Get Current Speaker* and *Get Last Start Failure Reason*.
+
+Calling *Advance Dialogue* while a line is still typing follows the resolved confirm behavior (for example, finish the line first).
+
+### Conversation context
+
+For a simple two-actor conversation, the actor passed as *Speaker Actor* is registered against the start node's Speaker ID.
+
+For a group, call *Start Dialogue With Participants* with a map of Speaker ID to Actor, the player actor and the initiator actor. Speaker IDs must match those in **Dialogue Settings > Speakers**.
+
+Every condition and event receives the same live **Conversation Context**. From Blueprint you can call *Get Current Speaker*, *Get Participant*, *Get Participant IDs*, *Get Participant Actors* and *Has Participant*. *Current Speaker Actor* updates whenever a line starts, so an event can find the speaker and, for example, play a montage on it. No component is needed on participating actors; an interaction system can register them with *Set Conversation Participant*.
+
+## Typewriter profiles
+
+Typewriter settings resolve in this order:
+
+1. Node override.
+2. Speaker override.
+3. Dialogue asset defaults.
+4. **Project Settings > Plugins > Arete DiaQuest** defaults.
+
+A profile controls reveal speed, pauses after commas, periods, question and exclamation marks, instant completion, fast-forward speed, and optional interval-limited letter audio. Speaker profiles suit character personality; keep node overrides for deliberately unusual lines.
+
+## Showing dialogue on screen
+
+### Fastest: the prototype HUD
+
+Set your game mode's **HUD Class** to **Arete DiaQuest HUD**. It shows the **Arete Prototype Dialogue Box** (portrait, speaker, typewriter text, choices, a continue arrow) and the **Arete Prototype Quest Log** in the top right, with no Widget Blueprint. It also saves and loads with F5 and F9.
+
+To restyle it, make a Blueprint child of the HUD or of a prototype widget and change **Style** (background, outline, corner radius, text colors and sizes, underline, hover and pressed colors), the box width, bottom margin and portrait size. To replace it, set your own widgets in the HUD's *Dialogue Widget Class* and *Quest Log Widget Class*.
+
+### Your own widgets
+
+Make Widget Blueprints with these parent classes:
+
+- **Arete Dialogue Box Widget**: add it to your HUD, call *Bind To Dialogue Component*, and implement its events (*On Dialogue Opened*, *On Dialogue Closed*, *On Line Started*, *On Visible Text Changed*, *On Choices Changed*). By default it finds the Dialogue Component on the owning player controller, then its pawn, and shows and hides itself.
+- **Arete Dialogue Choice Widget**: renders one *Presented Choice*; call *Choose* from its button.
+- **Arete Quest Journal Widget**: pass known quests to *Set Known Quests*, then implement *On Journal Refreshed*.
+
+Name widgets like this and they are filled in with no graph:
+
+| Widget | Name it | Gets |
+| --- | --- | --- |
+| Dialogue box | `DialogueTextBlock` (Arete Dialogue Rich Text) | The line, typed out |
+| | `SpeakerNameText` (Text) | The speaker's name |
+| | `PortraitImage` (Flipbook Image, or Image) | The portrait; emotion flipbooks animate |
+| | `PortraitFlipbookWidget` (Arete Flipbook Widget) | The portrait flipbook with playback, sizing and tint; hidden when the line has none |
+| | `ChoicePanel` (any panel) | One *Choice Widget Class* per choice |
+| | `ContinueHint` (anything) | Shown while waiting to continue |
+| Choice | `ChoiceButton` (Button), `ChoiceText` (Text) | Click to choose |
+| Quest log | `QuestListText` (Text) | Started quests and current objectives |
+| | `NotificationText` (Text) | "Quest started / completed" for a few seconds |
+
+Create the dialogue widget once, when the HUD initializes, rather than per conversation. Input is yours: route your confirm action to the box's *Confirm*, and number keys or buttons to *Select Choice*, so keyboard, mouse and gamepad stay project-controlled.
+
+### Rich text and text effects
+
+Use the **Arete Dialogue Rich Text Block** from the UMG palette. It keeps rich-text tags intact while the line types, so half-written markup never reaches the widget.
+
+```text
+<b>Bold name</>
+<i>Italic thought</>
+<em color="#FFB347" bold="true">Important phrase</>
+Press <input id="Confirm"/> to continue.
+```
+
+Animated effects need no text style rows:
+
+| Tag | Looks like |
+| --- | --- |
+| `<wave>text</>` | Letters bob in a wave that flows along the line |
+| `<shake>text</>` | Letters jitter in place |
+| `<shake_scared>text</>` | Slower, smaller trembling in a dimmer color |
+| `<rainbow>text</>` | Letters cycle through colors |
+| `<outburst>text</>` | Bigger letters in their own color that shake |
+
+They type out with the typewriter and still wrap between words. Tune size, speed, colors and amounts under **Text Effects** on the rich text block, or untick **Enable Text Effects**. Effects do not nest with each other or with `<b>` and `<i>`.
+
+**Input icons:** create an **Arete Input Icon Set** (Arete DiaQuest category), add entries such as `Confirm`, `Cancel` and `Next` with controller and keyboard/mouse textures, and assign it to the rich text block.
+
+### Flipbook portraits
+
+**Flipbook Image** (Palette > Arete DiaQuest) is an Image that plays a Paper2D flipbook, with *Play Rate*, *Loop* and *Auto Play*, the functions *Set Flipbook*, *Play*, *Stop*, *Set Play Rate* and *Is Playing*, and an *On Finished* event. It advances only while on screen and leaves texture filtering alone, so pixel art stays sharp.
+
+**Arete Flipbook Widget** (Palette > Arete) is the fuller widget that ships with DiaQuest: playback modes, sizing, tint, color variations and frame events.
+
+## Localization
+
+All player-facing text is `FText`.
+
+1. On the dialogue, set *Dialogue ID*, *Localization Namespace* and optionally *Localization Key Prefix*.
+2. Run **Apply Stable Localization Keys** on the dialogue asset.
+3. In Unreal's **Localization Dashboard**, include the content paths that hold your DiaQuest assets.
+4. Gather text, export, translate the PO files, import and compile.
+
+Stable keys follow `DialogueID.NodeID.Text`, `DialogueID.NodeID.ChoiceID.Text` and `DialogueID.Speaker.SpeakerID.Name`. Run the key action again after renaming IDs, so the localization identity follows the new IDs on purpose.

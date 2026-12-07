@@ -1,0 +1,131 @@
+---
+title: Blueprint and C++ Integration
+description: Connect Arete DiaQuest to your game from Blueprint or C++ - components, subsystems, Quest Inventory, Quest Rewards and Player Stats interfaces, GAS, AI movement, your own events, conditions and objectives, and saving.
+---
+
+The plugin owns quest and dialogue state. Your game tells it what happened, answers for items, money and stats, and saves its data. Everything below works from Blueprint; the C++ names are given for code.
+
+## Main classes
+
+| Blueprint name | C++ | Role |
+| --- | --- | --- |
+| Arete Quest Subsystem | `UADQQuestSubsystem` | Game instance subsystem. The only owner of quest progress |
+| Arete DiaQuest State Subsystem | `UADQStateSubsystem` | Lines said, choices picked, dialogues finished, flags, numbers and tags |
+| ADQ Dialogue Component | `UADQDialogueComponent` | Plays a dialogue for one player |
+| Talk | `UADQTalkComponent` | Starts a dialogue on touch, or when *Talk* is called |
+| Quest Reporter | `UADQQuestReporterComponent` | Reports an actor to quests with no code. See [Quest Reporter](../quest-reporter/) |
+| Quest Area | `AADQQuestArea` | A box that reports a location when the player walks in |
+| Arete Dialogue Trigger | `AADQDialogueTrigger` | A box that starts a dialogue when the player walks in |
+| Arete DiaQuest HUD | `AADQHUD` | Prototype dialogue box and quest log; F5 / F9 save and load |
+
+## Quest Subsystem functions
+
+| Group | Functions |
+| --- | --- |
+| Quests | *Start Quest*, *Set Quest Stage*, *Advance Quest*, *Refresh Quest*, *Complete Quest*, *Fail Quest* |
+| State | *Get Quest State*, *Is Quest Active*, *Is Quest Completed*, *Get Active Quests*, *Get Quest Asset* |
+| Objectives | *Complete Objective*, *Fail Objective*, *Set Objective Progress*, *Get Objective Progress*, *Get Current Objectives* |
+| Reports | *Report*, *Report Item Collected*, *Report Item Used*, *Report Item Delivered*, *Report Actor Defeated*, *Report Actor Interacted*, *Report Location Reached*, *Report Custom Event*, *Notify Inventory Changed* |
+| Game adapters | *Set Inventory Provider*, *Add Game Adapter*, *Remove Game Adapter*, *Clear Game Adapters*, *Find Game Adapter* |
+| Saves | *Get Quest Save Data*, *Load Quest Save Data* |
+| Events | *On Quest Changed* (Quest ID, State), *On Objective Changed* (Quest ID, Objective ID, Progress, Required) |
+
+Reporting is covered in [Event IDs and objective reporting](../event-ids/).
+
+## Items and currency: Quest Inventory
+
+Implement **Quest Inventory** (`IADQQuestInventory`) on the pawn, controller, player state or one of their components, or call *Set Inventory Provider*. Call *Notify Inventory Changed* when the player's items change. Without it, collecting works from reports alone.
+
+| Function | Needed for |
+| --- | --- |
+| Count Quest Items | Collect Item (held items), Deliver Item, Has Item |
+| Take Quest Items | Deliver Item, consuming, Take Item. All or nothing |
+| Give Quest Items | Give Item |
+| Get Quest Currency | Has Currency |
+| Change Quest Currency | Give and Take Currency (negative takes). All or nothing |
+
+An empty currency name means your usual one; set its display name in **Project Settings > Plugins > Arete DiaQuest > Currency Name**.
+
+The demo's **Example Inventory (prototyping)** and **Example Item (prototyping)** assets are for trying the plugin. Replace them with your own inventory.
+
+## Experience, stats and other rewards
+
+DiaQuest keeps no XP or stats of its own. Two interfaces connect yours. They are found the same way as Quest Inventory, or registered with *Add Game Adapter* (adapters added last are asked first; *Set Inventory Provider* still wins for items). Implement only what you use.
+
+| Interface | Function | Used by |
+| --- | --- | --- |
+| **Quest Rewards** (`IADQQuestRewards`) | Give Quest Experience (Track, Amount) | **Give Experience**. An empty Track means the character; any other track is yours to name |
+| | Give Custom Quest Reward (Reward ID, Amount, Asset) | **Give Custom Reward** |
+| **Player Stats** (`IADQPlayerStats`) | Get Quest Stat (Stat, Tag, Value) | The **Stat** condition. False when the stat is unknown |
+| | Change Quest Stat (Stat, Tag, Amount) | **Change Stat**. All or nothing |
+
+A stat is named by an `FName`, a Gameplay Tag, or both; answer whichever your game uses. When nothing implements an interface, its events do nothing and log a warning, and Stat conditions are false.
+
+### Recipe: a Blueprint stats component
+
+1. Create an Actor Component Blueprint. In **Class Settings > Implemented Interfaces**, add **Player Stats** (and **Quest Rewards** for rewards).
+2. In *Get Quest Stat*, switch on *Stat*, set *Value* from your variables and return true. Return false for names you do not know.
+3. In *Give Quest Experience*, add *Amount* to your XP variable and return true.
+4. Add the component to your player controller or pawn. Use **Stat** (Level, at least, 5) on a choice, and **Give Experience** in a quest's completion events.
+
+### Recipe: one game-wide bridge in C++
+
+1. Make a Game Instance Subsystem that implements Quest Inventory, Quest Rewards and Player Stats.
+2. In its `Initialize`, get the Arete Quest Subsystem with `Collection.InitializeDependency`, then call `SetInventoryProvider(this)` and `AddGameAdapter(this)`.
+3. Answer each function from your own inventory, XP and stats owners. Change state only where your game has authority.
+4. Call `NotifyInventoryChanged()` when the player's items change.
+
+## Gameplay Ability System
+
+The **AreteDiaQuestGAS** module adds the GAS conditions and events listed in the [Node reference](../node-reference/). The Ability System Component is found on the actor, its components, or its player state. Effects and abilities change only on the server (or in single player).
+
+**GAS Player Stats** answers Player Stats from attributes: add it to the player's pawn, controller or player state. A stat name matches an attribute's name (`Health`) or its set and name (`MyAttributeSet.Health`); *Stat Attributes* maps any other name, such as `Level`, to an attribute. Change Stat adds to the attribute's base value. Give Experience still needs Quest Rewards.
+
+## Actors and AI movement
+
+- **Event Receiver** (`IADQEventReceiver`, *On Dialogue Event*): implement it on an actor or component to answer **Send Event to Actor**, or give the actor a custom event with that name and no inputs.
+- **Follow** and **Move To** use the character's AI Controller (one is spawned if missing) and the navigation mesh, through an **Arete Follow Component** that is added for you. Following is not saved.
+- **Arete AI Movement Bridge** (AreteDiaQuestAI module) picks who walks the character with its *Driver*:
+
+| Driver | What happens |
+| --- | --- |
+| Built-in (also with no bridge) | DiaQuest walks the character with its AI Controller and the navigation mesh |
+| Behavior Tree | Writes Blackboard keys `MoveCommand` (0 None, 1 Follow, 2 Move To), `MoveTarget` and `MoveDistance` (names editable); can run a Behavior Tree you pick |
+| StateTree | Sends `DiaQuest.Movement.Follow`, `DiaQuest.Movement.Stop` or `DiaQuest.Movement.MoveTo` (tags editable) with an `ADQMovementRequest` payload to every StateTree AI component on the character and its controller |
+
+The **Arete Movement Request** StateTree task carries out the bridge's last request; one state with it is a whole companion. For anything else, implement **Movement Receiver** (`IADQMovementReceiver`: *On Start Following*, *On Stop Following*, *On Move To*) on the character or a component.
+
+## Your own events and conditions
+
+- Blueprint: **Add > Arete DiaQuest** makes event and condition Blueprints.
+- C++: extend `UADQEvent` (override `ExecuteEvent`) or `UADQCondition` (override `EvaluateCondition`). Override `GetSummary` for the card text and `FindProblems` to report problems in the editors.
+
+Code that checks a condition should call `Passes`, not `EvaluateCondition`, so **Invert (Not)** is respected.
+
+## Your own objectives
+
+**Add > Arete DiaQuest > Arete Quest Objective** makes a Blueprint type; in C++, extend `UADQObjective`.
+
+Override *Handle Report* (return how much progress it adds), *On Objective Started / Ended*, *Refresh From Game*, *Get Summary* and *Get Required Progress*. Call *Add Progress*, *Set Progress*, *Complete Objective* or *Fail Objective*.
+
+The authored object is only a definition. While its step is current a copy runs, and progress lives in the quest subsystem, so saves and shared assets are safe.
+
+## Saving
+
+No save system yet? **Save DiaQuest Progress** and **Load DiaQuest Progress** write everything to a save slot (default slot `DiaQuest`).
+
+Otherwise keep these three in your own save game and load all of them:
+
+| Save | Load | On |
+| --- | --- | --- |
+| *Get Quest Save Data* | *Load Quest Save Data* | Arete Quest Subsystem (also the Event IDs each quest counted) |
+| *Get Dialogue Save Data* | *Load Dialogue Save Data* | Arete DiaQuest State Subsystem (lines said, choices picked, conversations finished) |
+| *Get Story Save Data* | *Load Story Save Data* | Arete DiaQuest State Subsystem (flags, numbers and tags) |
+
+## Editor scripting
+
+Editor scripts can use `UADQDialogueEditorLibrary` (for example `ConnectAlternateStart`) and `UADQQuestEditorLibrary`.
+
+## Multiplayer
+
+Progress lives on the machine whose player makes it, and events run there. Nothing is replicated yet.

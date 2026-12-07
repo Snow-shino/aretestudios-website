@@ -1,11 +1,12 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import TileForgeWord from '../components/TileForgeWord.astro';
+import DiaQuestWord from '../components/DiaQuestWord.astro';
 
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const url = (path: string) => `${base}${path.replace(/^\//, '')}`;
 
-const plugins = [
+const allPlugins = [
   {
     name: 'Ase2UE',
     label: 'Aseprite import pipeline',
@@ -18,6 +19,19 @@ const plugins = [
     status: 'Under review',
   },
   {
+    name: 'Arete DiaQuest',
+    label: 'Dialogue and quests',
+    description:
+      'Write branching dialogue and quest graphs in dedicated editors, with conditions, events, eleven objective types, saved story state and a prototype HUD.',
+    icon: '/aretediaquest-icon.png',
+    pluginHref: '/plugins/aretediaquest',
+    docsHref: '/docs/aretediaquest',
+    repoHref: 'https://github.com/Snow-shino',
+    status: 'Coming to Fab',
+  },
+  {
+    // Hidden for now: TileForge2D stays out of the catalog, but its pages still build.
+    hidden: true,
     name: 'TileForge2D',
     label: '2D world-building tools',
     description:
@@ -63,104 +77,130 @@ const plugins = [
   },
 ];
 
-const chapters = [
+const plugins = allPlugins.filter((plugin) => !plugin.hidden);
+
+const allChapters = [
   {
-    number: '01',
     title: 'Ase2UE Getting Started',
     description: 'Install Ase2UE, enable Paper2D, set the Aseprite executable path, and import your first file.',
     href: '/docs/ase2ue/getting-started',
     keywords: 'install setup paper2d aseprite executable path first import source asset',
   },
   {
-    number: '02',
     title: 'Ase2UE Importing',
     description: 'Use Ase2 Source assets, output folders, Grid extraction, Auto JSON extraction, and reimport.',
     href: '/docs/ase2ue/importing',
     keywords: 'import ase2 source destination grid auto json reimport texture sprite flipbook',
   },
   {
-    number: '03',
+    hidden: true,
     title: 'TileForge2D Quick Start',
     description: 'Create tilesets, maps, layers, and map actors for a first TileForge2D test.',
     href: '/docs/tileforge2d/quick-start',
     keywords: 'tileforge tileforge2d quick start tileset map actor layer paint collision',
   },
   {
-    number: '04',
+    hidden: true,
     title: 'Tile Actors & Smart Tiles',
     description: 'Plan doors, chests, pots, destructibles, particles, sounds, and grid-bound actors.',
     href: '/docs/tileforge2d/tile-actors',
     keywords: 'tile actors smart tiles chest door destructible particles sounds interaction blueprint',
   },
   {
-    number: '05',
+    title: 'DiaQuest Quick Start',
+    description: 'Play the demo, then build a talking quest giver with a quest, a dialogue and a quest area, no code.',
+    href: '/docs/aretediaquest/quick-start',
+    keywords: 'diaquest aretediaquest dialogue quest install setup demo talk quest giver npc',
+  },
+  {
+    title: 'DiaQuest Node Reference',
+    description: 'Every dialogue card, quest node, objective, event and condition.',
+    href: '/docs/aretediaquest/node-reference',
+    keywords: 'diaquest nodes objectives events conditions start quest give item flag branch stage',
+  },
+  {
+    title: 'DiaQuest Quest Reporter & Event IDs',
+    description: 'Report pickups, enemies and places to objectives, and count each one once.',
+    href: '/docs/aretediaquest/event-ids',
+    keywords: 'diaquest quest reporter report event id objective count once pickup enemy',
+  },
+  {
+    title: 'DiaQuest Blueprint & C++',
+    description: 'Connect inventory, XP and stats through interfaces, add your own events and objectives, and save progress.',
+    href: '/docs/aretediaquest/blueprint-cpp',
+    keywords: 'diaquest blueprint c++ cpp interface quest inventory rewards player stats gas save load',
+  },
+  {
+    title: 'DiaQuest Support',
+    description: 'FAQ, troubleshooting, known issues, and how to report a bug.',
+    href: '/docs/aretediaquest/support',
+    keywords: 'diaquest faq troubleshooting known issues bug report support',
+  },
+  {
     title: 'DayNight2D Getting Started',
     description: 'Create settings, start world time, and wire Blueprint systems to time events.',
     href: '/docs/daynight2d/getting-started',
     keywords: 'daynight2d time calendar schedule blueprint settings events',
   },
   {
-    number: '06',
     title: 'DayNight2D Blueprint API',
     description: 'Review Blueprint nodes for time, dates, schedules, routines, timed behavior, save/load, and replication.',
     href: '/docs/daynight2d/blueprint-api',
     keywords: 'daynight2d blueprint api nodes schedule routine save load multiplayer',
   },
   {
-    number: '07',
     title: 'Ase2UE Hitboxes, Hurtboxes & Sockets',
     description: 'Create marker layers for SOCKET_, HIT_, and HURT_ workflows in Paper2D.',
     href: '/docs/ase2ue/hitboxes-hurtboxes-sockets',
     keywords: 'socket sockets hitbox hurtbox marker layer weapon hand trace paper sprite',
   },
   {
-    number: '08',
     title: 'FAQ & Troubleshooting',
     description: 'Fix common setup, Aseprite path, file picker, flipbook, marker, and socket issues.',
     href: '/docs/ase2ue/faq',
     keywords: 'faq troubleshooting errors warnings aseprite path sockets flipbooks file picker',
   },
   {
-    number: '09',
     title: 'SpriteSort2D Quick Start',
     description: 'Add visual-depth sprite sorting to a Paper2D actor without hand-placing an origin first.',
     href: '/spritesort2d#quick-start',
     keywords: 'spritesort2d quick start visual depth sorting visualroot origin masked paper2d',
   },
   {
-    number: '10',
     title: 'SpriteSort2D QA Checklist',
     description: 'Verify collision safety, masked materials, update modes, and scale before release.',
     href: '/spritesort2d#qa-checklist',
     keywords: 'spritesort2d qa checklist collision materials performance shipping',
   },
   {
-    number: '11',
     title: 'Changelog',
     description: 'Review release notes and version history for Ase2UE.',
     href: '/docs/ase2ue/changelog',
     keywords: 'changelog release notes version history updates',
   },
   {
-    number: '12',
     title: 'FlipbookWidget How To',
     description: 'Install the plugin, add the widget to UMG, assign a PaperFlipbook, and control playback.',
     href: '/FlipbookWidget/how-to',
     keywords: 'flipbook widget paper2d umg install setup playback animated ui',
   },
   {
-    number: '13',
     title: 'FlipbookWidget Blueprint API',
     description: 'Review playback, frame, sizing, tint, variation, and event controls.',
     href: '/FlipbookWidget/blueprint-api',
     keywords: 'flipbook widget blueprint api play pause tint frame events sizing',
   },
 ];
+
+// Chapter numbers follow the visible order, so hiding a chapter leaves no gap.
+const chapters = allChapters
+  .filter((chapter) => !chapter.hidden)
+  .map((chapter, index) => ({ ...chapter, number: String(index + 1).padStart(2, '0') }));
 ---
 
 <SiteLayout
   title="Arete Plugins"
-  description="Unreal Engine plugin landing page for Arete tools, including Ase2UE and TileForge2D."
+  description="Unreal Engine plugin landing page for Arete tools, including Ase2UE and Arete DiaQuest."
 >
   <main>
     <section class="shell hero landing-hero">
@@ -169,12 +209,12 @@ const chapters = [
         <h1>Unreal Engine tools for 2D creators.</h1>
         <p class="lead">
           A focused plugin hub for artists, solo developers, and small teams building 2D games in Unreal Engine.
-          Start with Ase2UE for art import workflows, then use <TileForgeWord /> for game-ready maps.
+          Start with Ase2UE for art import workflows, then use <DiaQuestWord /> for dialogue and quests.
         </p>
         <div class="actions">
           <a class="button primary" href={url('/plugins')}>Browse Plugins</a>
           <a class="button" href={url('/docs/ase2ue')}>Open Ase2UE Docs</a>
-          <a class="button" href={url('/docs/tileforge2d')}>Open TileForge Docs</a>
+          <a class="button" href={url('/docs/aretediaquest')}>Open DiaQuest Docs</a>
         </div>
       </div>
 
@@ -195,6 +235,8 @@ const chapters = [
                     <>Sprite<span class="sort-orange">Sort</span>2D</>
                   ) : plugin.name === 'FlipbookWidget' ? (
                     <><span class="flipbook-neon">Flipbook</span>Widget</>
+                  ) : plugin.name === 'Arete DiaQuest' ? (
+                    <DiaQuestWord />
                   ) : (
                     <TileForgeWord />
                   )}
@@ -233,6 +275,8 @@ const chapters = [
                       <>Sprite<span class="sort-orange">Sort</span>2D</>
                     ) : plugin.name === 'FlipbookWidget' ? (
                       <><span class="flipbook-neon">Flipbook</span>Widget</>
+                    ) : plugin.name === 'Arete DiaQuest' ? (
+                      <DiaQuestWord />
                     ) : (
                       <TileForgeWord />
                     )}
@@ -266,7 +310,7 @@ const chapters = [
             <img src={url('/ase2ue-mark.svg')} alt="" width="42" height="42" />
             <div>
               <h2>Find Instructions</h2>
-              <p>Search setup, importing, tile maps, Tile Actors, projections, sockets, and QA help.</p>
+              <p>Search setup, importing, dialogue, quests, objectives, sockets, and QA help.</p>
             </div>
           </div>
           <div class="search-box">
@@ -274,7 +318,7 @@ const chapters = [
             <input
               id="docs-search"
               type="search"
-              placeholder="Search: Tile Actors, sockets, Grid, Aseprite path..."
+              placeholder="Search: quests, objectives, sockets, Grid, Aseprite path..."
               autocomplete="off"
             />
           </div>
@@ -304,7 +348,7 @@ const chapters = [
             <p class="eyebrow">Direct Links</p>
             <h2>Review-safe plugin paths.</h2>
           </div>
-          <p>Ase2UE keeps its existing docs URL while <TileForgeWord /> and Sprite<span class="sort-orange">Sort</span>2D live beside it as separate plugin sections.</p>
+          <p>Ase2UE keeps its existing docs URL while <DiaQuestWord /> and Sprite<span class="sort-orange">Sort</span>2D live beside it as separate plugin sections.</p>
         </div>
         <div class="grid">
           <article class="card">
@@ -313,9 +357,9 @@ const chapters = [
             <p><a href={url('/docs/ase2ue')}>/docs/ase2ue/</a></p>
           </article>
           <article class="card">
-            <h3><TileForgeWord /></h3>
-            <p><TileForgeWord /> has its own docs section on the same site.</p>
-            <p><a href={url('/docs/tileforge2d')}>/docs/tileforge2d/</a></p>
+            <h3><DiaQuestWord /></h3>
+            <p>Arete DiaQuest has its own docs and support section on the same site.</p>
+            <p><a href={url('/docs/aretediaquest')}>/docs/aretediaquest/</a></p>
           </article>
           <article class="card">
             <h3>Sprite<span class="sort-orange">Sort</span>2D</h3>
