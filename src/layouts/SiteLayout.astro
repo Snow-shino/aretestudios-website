@@ -1,6 +1,6 @@
 ---
 import '../styles/site.css';
-import TileForgeWord from '../components/TileForgeWord.astro';
+import DiaQuestWord from '../components/DiaQuestWord.astro';
 
 const {
   title = 'Arête Plugins',
@@ -31,7 +31,7 @@ const url = (path: string) => `${base}${path.replace(/^\//, '')}`;
           <a class="suite-link" href={url('/Arete2D')}>Arete2D Suite</a>
           <a href={url('/plugins')}>Plugins</a>
           <a href={url('/plugins/ase2ue')}>Ase<span class="ase-two">2</span>UE</a>
-          <a href={url('/plugins/tileforge2d')}><TileForgeWord /></a>
+          <a href={url('/plugins/aretediaquest')}><DiaQuestWord full={false} /></a>
           <a href={url('/plugins/daynight2d')}>DayNight2D</a>
           <a href={url('/spritesort2d')}>Sprite<span class="sort-orange">Sort</span>2D</a>
           <a href={url('/FlipbookWidget')}><span class="flipbook-neon">Flipbook</span>Widget</a>

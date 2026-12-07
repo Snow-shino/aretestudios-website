@@ -1,0 +1,56 @@
+---
+title: Event IDs and Objective Reporting
+description: How Arete DiaQuest reports reach quest objectives, which report functions exist, and how Event IDs prevent counting the same thing twice.
+---
+
+Quests do not scan the world. Your game **reports** what happened, and every matching objective of every active quest advances.
+
+## What reports itself
+
+- **Levels:** loading a level reports the location.
+- **Quest Areas:** walking into an ADQ Quest Area reports its Area ID.
+- **Arete dialogue:** finishing a conversation counts for Talk to NPC objectives.
+- **Quest Reporter:** any actor with the component. See [Quest Reporter](../quest-reporter/).
+
+The one exception to "nothing scans": a **Go to Location** objective aimed at an actor checks the distance to matching actors four times a second while it is current.
+
+## Report functions
+
+Call these on the **Arete Quest Subsystem**. Each returns how many objectives advanced.
+
+| Function | For |
+| --- | --- |
+| *Report Item Collected* (Item, Count, Item ID, Event ID) | Collect Item |
+| *Report Item Used* (Item, Count, Item ID, Event ID) | Use Item |
+| *Report Item Delivered* (Item, Recipient, Count, Item ID, Event ID) | Deliver Item |
+| *Report Actor Defeated* (Enemy, Killer, Enemy Data, Enemy ID, Event ID) | Defeat Enemy. Killer empty means this player |
+| *Report Actor Interacted* (Actor, Interactor, Event ID) | Interact With Actor |
+| *Report Location Reached* (Location ID, Location, Event ID) | Go to Location, Reach Area |
+| *Report Custom Event* (Event Name, Count, Event ID) | Custom Event |
+| *Report* (Quest Report) | Anything, with everything you know: Kind, Subject, Subject Asset, Names, Tags, Count, Event ID |
+| *Notify Inventory Changed* | Objectives that count held items look again |
+
+How a report matches an objective is set by the objective's [Match By](../quest-system/#match-by): asset, class, gameplay tag, name or any.
+
+## Event IDs
+
+Every report can carry an **Event ID**: a stable name for this one happening, such as `Forest.Chest_03` or a kill's GUID.
+
+- A quest counts each Event ID **once**, and remembers it in its save. A pickup that respawns, or a level that reloads, cannot count twice.
+- An Event ID is only spent on a quest it advanced.
+- Leave it empty to count every report.
+
+The Quest Reporter's **Count Once** fills this in for you from the level and actor name. For actors spawned at runtime, give an Event ID yourself.
+
+```text
+Chest opened
+→ Arete Quest Subsystem (Game Instance Subsystem)
+→ Report Item Collected
+   Item     = DA_Key
+   Count    = 1
+   Event ID = Forest.Chest_03
+```
+
+## Testing reports
+
+In any non-Shipping build, the console command `ADQ.Report ItemCollected Herb 3` sends a report, and `ADQ.Quests` lists quest progress.

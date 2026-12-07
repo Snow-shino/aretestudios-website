@@ -1,0 +1,90 @@
+---
+title: Quick Start
+description: Play the Arete DiaQuest demo, then build a talking quest giver with a quest, a dialogue and a quest area in ten minutes, without code.
+---
+
+This works in a new Blueprint-only project on Unreal Engine 5.8. It takes about ten minutes and needs no code.
+
+## 1. Play the demo
+
+1. Enable **Arete DiaQuest** (**Edit > Plugins**) and restart the editor. See [Installation](../installation/).
+2. In the Content Browser, turn on **Show Plugin Content**.
+3. Open `AreteDiaQuest Content/Examples/Maps/L_ADQ_ExampleDemo` and press **Play**.
+
+Controls in the demo:
+
+| Input | Does |
+| --- | --- |
+| WASD | Move |
+| E, Space or click | Continue |
+| 1–9 or click | Pick a choice |
+| F5 / F9 | Save / load |
+
+Walk up to the Guide, accept the quest, pick up three herbs, and come back for a reward (an example item and coins). The Quest Board starts the other example quests. Herbs, dummies, levers and the bell report themselves when you touch them. See [Example quest walkthroughs](../example-quests/).
+
+Everything in the demo lives in `Examples/`: quests, dialogues, portraits, Blueprints and widgets. Copy what you need into your own folders.
+
+## 2. Make a quest
+
+1. Content Browser: right-click, **Arete DiaQuest > Quest**. Name it, for example `AQ_FindMyCat`.
+2. Double-click it. It opens as Start, Step, Complete.
+3. Right-click on empty space, **Objectives > Reach Area**. In the inspector set *Area*: Match By **Name**, Name `CatTree`.
+4. Right-click, **Complete**, and connect the step to it.
+
+The problems list at the bottom should say *No problems*.
+
+## 3. Make a dialogue
+
+1. Right-click, **Arete DiaQuest > Dialogue**. Open it.
+2. In **Dialogue Settings > Speakers**, add a speaker: Speaker ID `Granny`, a display name, and optionally a portrait.
+3. **Add Line**: "Have you seen my cat?"
+4. **Add Choice**: "I'll look." In the choice's *When Chosen*, add **Start Quest** and pick `AQ_FindMyCat`.
+5. Add a second choice: "Not now."
+6. Optional: **Add Alternate Start** with the condition **Quest State** (`AQ_FindMyCat`, Active), connected to a line "Any luck?". See [Alternate starts](../dialogue-system/#alternate-starts).
+
+## 4. Put it in a level
+
+1. Place any actor for Granny (a cylinder is fine).
+2. Add a **Sphere Collision** (radius about 250, *Overlap All Dynamic*) and the **Talk** component. Set the Talk component's *Dialogue*.
+3. Place an **ADQ Quest Area** (Place Actors, search "Quest Area"). Set *Area ID* to `CatTree` and scale its box.
+4. Use the demo's game mode, or set your own game mode's **HUD Class** to `BP_ADQ_Example_HUD` or any child of **Arete DiaQuest HUD**. The HUD shows the dialogue box and quest log and gives the player a Dialogue Component.
+
+Press **Play**. Talk to Granny, accept, and walk into the area. The quest log shows *Quest completed*.
+
+### Your own characters
+
+The **Talk** component works on any actor, including your own character Blueprints. Add a collision volume (or use the capsule) and the Talk component, and set the speaker's portrait in the dialogue. The player can be any pawn: the HUD gives its controller a Dialogue Component.
+
+## 5. Pickups and enemies
+
+Add the **Quest Reporter** component to any actor:
+
+- *Kind*: Item Collected (or Actor Defeated, and so on).
+- *Report When*: Player Touches (or Destroyed).
+- *Names*: `Herb`.
+
+Objectives that match the name count it. *Destroy After Report* turns it into a simple pickup. *Events On Report* runs any dialogue event, such as **Set Flag**. See [Quest Reporter](../quest-reporter/).
+
+## 6. Rewards
+
+**Give Item** and **Give Currency** ask your game's inventory through the **Quest Inventory** interface. The demo uses **Example Inventory (prototyping)** on its player controller with **Example Item** assets. Replace both with your own inventory by implementing Quest Inventory on it.
+
+A line with **Only Once** hands out its reward a single time. An alternate start with *Quest State: Completed* leads to a different line afterwards.
+
+For XP and stats, use **Give Experience**, **Give Custom Reward**, **Change Stat** and the **Stat** condition. They talk to your own systems through the **Quest Rewards** and **Player Stats** interfaces. See [Blueprint and C++ integration](../blueprint-cpp/#experience-stats-and-other-rewards).
+
+## 7. Saving
+
+F5 and F9 in the demo HUD call **Save DiaQuest Progress** and **Load DiaQuest Progress**. Call them from your own menu, or store the three save parts in your own save game. See [Saving](../blueprint-cpp/#saving).
+
+## Test from the console
+
+In any non-Shipping build:
+
+```text
+ADQ.StartQuest /Path/To/Quest.Quest
+ADQ.Report ItemCollected Herb 3
+ADQ.Quests
+ADQ.Save
+ADQ.Load
+```

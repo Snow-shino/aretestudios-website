@@ -1,0 +1,59 @@
+---
+title: Installation and Setup
+description: Install Arete DiaQuest for Unreal Engine 5.8, enable it, and check that it works.
+---
+
+## Requirements
+
+- Unreal Engine **5.8**.
+- Windows, macOS or Linux (the modules are allowed on Win64, Mac and Linux).
+- Engine plugins **Paper2D**, **GameplayAbilities**, **StateTree** and **GameplayStateTree**. They ship with the engine, and enabling Arete DiaQuest enables them.
+
+## Install from Fab
+
+1. Get Arete DiaQuest on Fab and install it to your Unreal Engine 5.8 engine. Fab installs code plugins as engine plugins.
+2. Open your project.
+3. Go to **Edit > Plugins**, search for **Arete DiaQuest**, and enable it.
+4. Restart the editor.
+
+:::note[Placeholder]
+The Fab listing is not public yet. A link will be added here when it is.
+:::
+
+## Install into a project's Plugins folder
+
+You can also place the `AreteDiaQuest` folder in your project's `Plugins` folder.
+
+This works in the editor. A **packaged Blueprint-only game** leaves the plugin's code out, though. Add any C++ class to the project (**Tools > New C++ Class**) so the game is compiled with the plugin.
+
+If your project already has a standalone **Arete Flipbook Widgets** plugin, remove it: DiaQuest includes the same modules (`AreteFlipbookWidgetsRuntime`, `AreteFlipbookWidgetsEditor`) with the same names, so existing widgets need no redirects.
+
+## Check the install
+
+1. In the Content Browser, turn on **Show Plugin Content**.
+2. Open `AreteDiaQuest Content/Examples/Maps/L_ADQ_ExampleDemo`.
+3. Press **Play**. Walk up to the Guide (WASD) and talk.
+
+The Content Browser's **Add** menu now has an **Arete DiaQuest** category with **Arete Dialogue**, **Arete Quest** and the other asset types.
+
+## Project settings
+
+**Project Settings > Plugins > Arete DiaQuest** holds:
+
+- Default typewriter settings (reveal speed, punctuation pauses, fast-forward, letter audio).
+- Graph card preview line count and card width.
+- **Quest Editor**: quest categories, and the Item and Enemy Asset Class that filter objective asset dropdowns.
+- **Currency Name**: what the editors call your default currency.
+
+## Modules
+
+| Module | Type | Contents |
+| --- | --- | --- |
+| AreteDiaQuest | Runtime | Dialogue, quests, conditions, events, components, HUD, saving |
+| AreteDiaQuestGAS | Runtime | Gameplay Ability System conditions and events, GAS Player Stats |
+| AreteDiaQuestAI | Runtime | Arete AI Movement Bridge, Arete Movement Request StateTree task |
+| AreteFlipbookWidgetsRuntime | Runtime | Arete Flipbook Widget for UMG |
+| AreteDiaQuestEditor | Editor | Dialogue and quest editors, Quest Explorer, automation tests |
+| AreteFlipbookWidgetsEditor | Editor | Flipbook widget editor support |
+
+Runtime code has no dependency on the editor module or on your project.

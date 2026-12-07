@@ -91,3 +91,8 @@ starlight-menu-button button {
   color: inherit;
 }
 
+
+/* Keep the current page readable in the sidebar (the link color above otherwise matches its highlight). */
+#starlight__sidebar a[aria-current='page'] {
+  color: var(--sl-color-black);
+}

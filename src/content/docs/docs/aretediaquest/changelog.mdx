@@ -1,0 +1,48 @@
+---
+title: Changelog
+description: Release notes and version history for Arete DiaQuest.
+---
+
+Arete DiaQuest follows `major.minor.patch` versions. Each release lists what was **Added**, **Changed** and **Fixed**. The plugin's own `CHANGELOG.md` holds the same notes.
+
+## Upcoming
+
+Announcements of future updates will appear here.
+
+:::note[Placeholder]
+No update is announced yet.
+:::
+
+## 1.3.1 - Initial Fab release
+
+**Unreal Engine 5.8 · Win64, Mac, Linux**
+
+The first public release of Arete DiaQuest.
+
+### Included
+
+- Arete Dialogue assets and editor: lines, choices, speakers, portraits, speaker colors, alternate starts, live problems list.
+- Arete Quest assets and editor: Start, Step, Branch, Stage, Complete and Failed nodes; eleven objective types; Match By; Blueprint and C++ objective types.
+- Quest Explorer.
+- Events and conditions for quests, items, currency, flags, numbers, gameplay tags, conversation state, experience, stats and GAS; Invert (Not) on every condition.
+- Follow, Stop Following and Move To events, with the Arete AI Movement Bridge for built-in movement, Behavior Tree or StateTree, and the Arete Movement Request StateTree task.
+- Talk, Quest Reporter, Quest Area and Arete Dialogue Trigger for no-code setup; Event IDs that count each happening once.
+- Arete DiaQuest HUD with prototype dialogue box, choices and quest log, plus parent classes for your own widgets.
+- Arete Dialogue Rich Text Block with typewriter profiles, text effects (`<wave>`, `<shake>`, `<shake_scared>`, `<rainbow>`, `<outburst>`) and input icons.
+- Arete Flipbook Widgets and Flipbook Image for animated Paper2D portraits.
+- Save DiaQuest Progress / Load DiaQuest Progress, and save data for your own save system.
+- Stable localization keys.
+- Demo map with example dialogues, quests, Blueprints and widgets.
+- 25 automation tests under `AreteDiaQuest.*`.
+
+### Release checks
+
+- Every module has a platform allow list (Win64, Mac, Linux).
+- Built with `RunUAT BuildPlugin` on the Unreal Engine 5.8 launcher build with no warnings or errors.
+- All 25 automation tests pass, and every plugin asset loads and compiles clean in a blank project.
+
+## Version history
+
+| Version | Notes |
+| --- | --- |
+| 1.3.1 | Initial Fab release |

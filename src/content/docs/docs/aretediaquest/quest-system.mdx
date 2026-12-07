@@ -1,0 +1,82 @@
+---
+title: Quest System
+description: Arete DiaQuest quest editor, steps, branches, stages, objectives, Match By, custom objectives, the Quest Explorer, quest IDs and saves.
+---
+
+A quest is an **Arete Quest** asset (the examples name them `AQ_...`). The **Arete Quest Subsystem** (a game instance subsystem) runs it and is the only owner of quest progress.
+
+## The quest editor
+
+Create one with **Add > Arete DiaQuest > Arete Quest** and double-click it. A new quest opens as Start, Step, Complete.
+
+| Area | What it is for |
+| --- | --- |
+| Toolbar | Add Step, Branch, Stage, Complete, Failed; Arrange, Fit, Quest Settings |
+| Outline (left) | Every node in the order the player meets it. Click to go there |
+| Graph (middle) | The cards. Drag from an output to connect; drag to empty space to add and connect |
+| Inspector (right) | The selected card. Click empty space or Start for the quest itself |
+| Problems (bottom) | Always up to date. Click a row to go to its card. Red stops the quest from starting; yellow does not |
+
+Adding from the toolbar with a card selected puts the new card after it and connects it. Delete, Ctrl+C / X / V / D / A, F2 (rename) and Ctrl+Z / Y work. Alt-click a connection to break it. Start cannot be deleted or copied. Copies get new IDs; the originals keep theirs. Saving, or pressing Play, stores the graph for the game.
+
+While the game runs, the current step is amber in the outline and on its card, and the wire into it moves.
+
+## Nodes
+
+- **Step:** what the player has to do, as one or more objectives in any order. Optional objectives do not hold it up. *Also Needs* conditions must pass too. *If failed* is where a failed objective goes; if it is not connected, the quest fails.
+- **Branch:** takes Yes when every condition passes, else No. Checked once, when reached.
+- **Stage:** a named chapter that dialogue can check. The quest passes through it, or stops there with *Wait Here* on, until **Advance Quest** or **Set Quest Stage**.
+- **Complete / Failed:** ends the quest.
+- **Events:** every node can run events *When Reached* and *When Finished*. The quest itself has *When Started*, *When Completed* and *When Failed*.
+
+The full list is in the [Node reference](../node-reference/).
+
+## Objectives
+
+Right-click empty space, **Objectives**, to add a step with one objective. Use the **+** beside *Objectives*, or right-click a step and **Add Objective**, to give a step more. Change an objective's type with the dropdown on its row.
+
+Every objective has text and *Optional*, and under **More**: journal text, its ID, completion conditions, and events on start, progress and completion.
+
+The eleven built-in types are listed in the [Node reference](../node-reference/#objectives).
+
+### Match By
+
+How an objective recognizes its target. The game may report any object; the plugin decides whether it matches.
+
+| Match By | Matches |
+| --- | --- |
+| Asset | Exactly this asset (item data, dialogue, level, character data) |
+| Class | Any object of this class or a child |
+| Gameplay Tag | This tag or a child tag, from the report or the object's `IGameplayTagAssetInterface` |
+| Name | A reported name (ID, speaker, area), or an Actor Tag |
+| Any | Everything |
+
+Asset dropdowns are filtered by **Project Settings > Plugins > Arete DiaQuest > Quest Editor** (Item Asset Class, Enemy Asset Class).
+
+### Your own objective type
+
+**Add > Arete DiaQuest > Arete Quest Objective** makes a Blueprint objective type; in C++, extend `UADQObjective`. See [Blueprint and C++ integration](../blueprint-cpp/#your-own-objectives).
+
+## Starting and driving quests
+
+- From dialogue: the **Start Quest** event (optional Starting Stage). With *Only If Not Started* on, it is silent when the quest has already started; off, it also logs a warning. A quest is never restarted.
+- From Blueprint or C++: *Start Quest*, *Set Quest Stage*, *Advance Quest*, *Complete Quest*, *Fail Quest*, *Complete Objective*, *Fail Objective* and *Set Objective Progress* on the Arete Quest Subsystem.
+- Progress comes from reports. See [Event IDs and objective reporting](../event-ids/).
+
+A conversation that gives a quest does not also count for its first *Talk to NPC* objective. To make it count, add **Complete Quest Objective** after **Start Quest**.
+
+## Quest Explorer
+
+**Window > Arete DiaQuest > Quest Explorer**, or **Explorer** in the quest editor's toolbar. Dock it anywhere.
+
+- It lists every Arete Quest in the project and follows adds, renames, moves and deletes. Click a quest to open it; several can be open as tabs.
+- Search matches title, asset name, Quest ID and category. Group by Category, Folder or nothing. Set a quest's **Category** in Quest Settings; the list of categories is in **Project Settings > Plugins > Arete DiaQuest > Quest Editor**.
+- Amber dot: the quest you are in. Green: open. Gray: closed. `*`: unsaved. Red triangle: problems that stop it from starting, or a Quest ID shared with another quest.
+- Right-click: Open, Save, Rename Asset, Duplicate, Find in Content Browser, Copy Quest ID, New Quest.
+- A duplicate gets its own Quest ID. Renaming an asset never changes its Quest ID, so saves still find it.
+
+## IDs and saves
+
+Quest, Stage, Objective and node IDs are what saves store. They are filled in for you. **Do not change or remove one after a quest has shipped.** If a saved step is gone, progress continues from its Stage ID, and it is kept (never dropped) when that is gone too.
+
+To read progress, call *Get Active Quests* and *Get Current Objectives*, and listen to *On Quest Changed* and *On Objective Changed*. Anything an event does to its own quest (jump, complete, report) happens once that event has finished.

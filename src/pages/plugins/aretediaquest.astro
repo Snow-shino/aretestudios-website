@@ -1,0 +1,189 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import DiaQuestWord from '../../components/DiaQuestWord.astro';
+
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const url = (path: string) => `${base}${path.replace(/^\//, '')}`;
+
+// PLACEHOLDER: the Fab listing is not public yet. When it is, set fabUrl to the live page,
+// expected https://www.fab.com/listings/ce21bbeb-0a15-4ab2-bfc5-c6d9af4a5cd9 (verify before publishing).
+const fabUrl = '';
+---
+
+<SiteLayout
+  title="Arete DiaQuest | Arête Plugins"
+  description="Arete DiaQuest is a visual dialogue and quest framework for Unreal Engine 5.8: branching conversations, quest graphs, conditions, events and saved story state."
+>
+  <main class="diaquest-page">
+    <section class="shell hero">
+      <div>
+        <p class="eyebrow">Dialogue + quests for Unreal Engine</p>
+        <h1><DiaQuestWord /></h1>
+        <p class="lead">
+          A standalone, localization-ready dialogue and quest framework. Write branching conversations
+          and quest graphs in dedicated editors, connect them to your game with components and interfaces,
+          and keep every line, choice and objective in saved story state.
+        </p>
+        <div class="actions">
+          {fabUrl ? (
+            <a class="button primary" href={fabUrl}>Get it on Fab</a>
+          ) : (
+            <span class="button construction" aria-disabled="true" title="Placeholder: the Fab listing is not public yet">Fab listing: coming soon</span>
+          )}
+          <a class="button primary" href={url('/docs/aretediaquest')}>Read Docs</a>
+          <a class="button" href={url('/docs/aretediaquest/quick-start')}>Quick Start</a>
+          <a class="button" href={url('/docs/aretediaquest/support')}>Support</a>
+        </div>
+      </div>
+      <article class="terminal-card">
+        <div class="terminal-header">
+          <span>aretediaquest</span>
+          <span>v1.3.1 · UE 5.8</span>
+        </div>
+        <pre class="terminal-body"><code>Arete Dialogue (D_)
+  -&gt; lines, choices, alternate starts
+  -&gt; conditions + events
+Arete Quest (AQ_)
+  -&gt; steps, branches, stages
+  -&gt; 11 objective types
+Your game
+  -&gt; Talk / Quest Reporter
+  -&gt; Quest Inventory, Rewards, Stats
+  -&gt; Save DiaQuest Progress</code></pre>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">What it does</p>
+            <h2>Write the story. Report what happens. DiaQuest keeps track.</h2>
+          </div>
+          <p>The plugin owns dialogue and quest state. Your game reports events and answers for items, money and stats through interfaces.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h3>Dialogue editor</h3>
+            <p>Cards for lines and choices, speaker colors and portraits, alternate starts by priority and condition, and a live problems list.</p>
+          </article>
+          <article class="card">
+            <h3>Quest editor</h3>
+            <p>Start, Step, Branch, Stage, Complete and Failed nodes, with eleven built-in objective types and Blueprint or C++ objectives of your own.</p>
+          </article>
+          <article class="card">
+            <h3>Quest Explorer</h3>
+            <p>Every quest in the project in one dockable list, with search, categories, unsaved and problem markers.</p>
+          </article>
+          <article class="card">
+            <h3>Conditions and events</h3>
+            <p>Quest state, items, currency, flags, numbers, gameplay tags, stats and more. Every condition can be inverted.</p>
+          </article>
+          <article class="card">
+            <h3>No-code components</h3>
+            <p>Talk, Quest Reporter, Quest Area and Arete Dialogue Trigger connect a level without writing Blueprint graphs.</p>
+          </article>
+          <article class="card">
+            <h3>Prototype HUD</h3>
+            <p>Set Arete DiaQuest HUD as your HUD Class for a working dialogue box and quest log, or replace it with your own Widget Blueprints.</p>
+          </article>
+          <article class="card">
+            <h3>Rich text and portraits</h3>
+            <p>Typewriter profiles, text effects such as <code>&lt;wave&gt;</code> and <code>&lt;shake&gt;</code>, input icons, and animated Paper2D flipbook portraits.</p>
+          </article>
+          <article class="card">
+            <h3>Saving and localization</h3>
+            <p>Quest, dialogue and story save data with stable IDs. All player-facing text is FText with stable localization keys.</p>
+          </article>
+          <article class="card">
+            <h3>Optional GAS and AI</h3>
+            <p>Gameplay Ability System conditions and events, and Follow / Move To events driven by built-in movement, a Behavior Tree or StateTree.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Screenshots</p>
+            <h2>The editors and the demo map.</h2>
+          </div>
+          <p>The demo map ships inside the plugin at <code>Examples/Maps/L_ADQ_ExampleDemo</code>.</p>
+        </div>
+        <div class="grid">
+          <div class="placeholder-media"><span><strong>Placeholder</strong>Screenshot: dialogue editor</span></div>
+          <div class="placeholder-media"><span><strong>Placeholder</strong>Screenshot: quest editor</span></div>
+          <div class="placeholder-media"><span><strong>Placeholder</strong>Screenshot: demo map with dialogue box</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Video</p>
+            <h2>See a quest from first line to reward.</h2>
+          </div>
+        </div>
+        <div class="placeholder-media"><span><strong>Placeholder</strong>Demonstration video (not recorded yet)</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Technical details</p>
+            <h2>Compatibility.</h2>
+          </div>
+        </div>
+        <div class="card">
+          <table class="spec-table">
+            <tbody>
+              <tr><th>Unreal Engine</th><td>5.8</td></tr>
+              <tr><th>Plugin version</th><td>1.3.1</td></tr>
+              <tr><th>Platforms</th><td>Win64, Mac, Linux</td></tr>
+              <tr><th>Modules</th><td>AreteDiaQuest, AreteDiaQuestGAS, AreteDiaQuestAI, AreteFlipbookWidgetsRuntime (runtime); AreteDiaQuestEditor, AreteFlipbookWidgetsEditor (editor)</td></tr>
+              <tr><th>Engine plugin dependencies</th><td>Paper2D, GameplayAbilities, StateTree, GameplayStateTree (enabled automatically)</td></tr>
+              <tr><th>Blueprint and C++</th><td>Both. Works in Blueprint-only projects when installed from Fab as an engine plugin.</td></tr>
+              <tr><th>Network replicated</th><td>No. Progress lives on the machine whose player makes it.</td></tr>
+              <tr><th>Includes</th><td>Arete Flipbook Widgets, a demo map with example dialogues, quests, Blueprints and widgets, and 25 automation tests</td></tr>
+              <tr><th>Price</th><td><span class="diaquest-pink">Placeholder:</span> set on the Fab listing</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Docs</p>
+            <h2>Find the workflow you need.</h2>
+          </div>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h3>Install and Quick Start</h3>
+            <p>Enable the plugin, play the demo, then build a quest giver in ten minutes without code.</p>
+            <p><a href={url('/docs/aretediaquest/quick-start')}>Open guide</a></p>
+          </article>
+          <article class="card">
+            <h3>Node reference</h3>
+            <p>Every dialogue card, quest node, objective, event and condition in one place.</p>
+            <p><a href={url('/docs/aretediaquest/node-reference')}>Open reference</a></p>
+          </article>
+          <article class="card">
+            <h3>Support</h3>
+            <p>FAQ, troubleshooting, known issues, and what to include in a bug report.</p>
+            <p><a href={url('/docs/aretediaquest/support')}>Open support</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>

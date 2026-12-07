@@ -1,0 +1,48 @@
+---
+title: Arete DiaQuest Documentation
+description: Overview of Arete DiaQuest, a dialogue and quest framework for Unreal Engine 5.8, and a map of its documentation.
+---
+
+Arete DiaQuest is a standalone dialogue and quest framework for Unreal Engine 5.8 by Arete Studios.
+
+It gives you:
+
+- An **Arete Dialogue** asset and editor: lines, choices, speakers, portraits and alternate starts.
+- An **Arete Quest** asset and editor: steps, branches, stages and eleven objective types.
+- **Conditions** and **events** that dialogue lines, choices and quests share.
+- Components that connect a level with no code: **Talk**, **Quest Reporter**, **ADQ Quest Area** and **Arete Dialogue Trigger**.
+- A prototype HUD (**Arete DiaQuest HUD**) with a dialogue box and quest log.
+- Saved story state: quest progress, lines said, choices picked, flags, numbers and tags.
+
+The plugin owns quest and dialogue state. Your game tells it what happened, answers for items, money and stats through interfaces, and saves its data.
+
+## Version
+
+| | |
+| --- | --- |
+| Plugin version | 1.3.1 |
+| Unreal Engine | 5.8 |
+| Platforms | Win64, Mac, Linux |
+| Network replicated | No |
+
+## Start Here
+
+1. [Installation and setup](./installation/)
+2. [Quick Start](./quick-start/): play the demo, then build a quest giver in ten minutes, no code.
+3. [Example quest walkthroughs](./example-quests/): what each demo quest shows.
+
+## Guides
+
+| Page | What it covers |
+| --- | --- |
+| [Dialogue system](./dialogue-system/) | The dialogue editor, alternate starts, the Dialogue Component, widgets, typewriter, text effects, localization |
+| [Quest system](./quest-system/) | The quest editor, nodes, objectives, Match By, Quest Explorer, IDs and saves |
+| [Node reference](./node-reference/) | Every card, node, objective, event and condition |
+| [Blueprint and C++ integration](./blueprint-cpp/) | Components, subsystems, interfaces, your own events, conditions and objectives, saving |
+| [Quest Reporter component](./quest-reporter/) | Report pickups, enemies and props with no code |
+| [Event IDs and objective reporting](./event-ids/) | How reports reach objectives, and how Event IDs stop double counting |
+| [Best practices](./best-practices/) | Common workflows and habits that keep saves and localization safe |
+| [Support](./support/) | FAQ, troubleshooting, known issues, bug reports and feature requests |
+| [Changelog](./changelog/) | Release notes and version history |
+
+The same manual ships inside the plugin, in its `Docs` folder.
