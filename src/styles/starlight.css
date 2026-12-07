@@ -104,3 +104,11 @@ starlight-menu-button button {
 }
 .starlight-aside--note { border-color: #12e8d0; }
 .starlight-aside--note .starlight-aside__title { color: #12e8d0; }
+
+/* DiaQuest page icons */
+.sl-markdown-content img.doc-icon {
+  display: block;
+  width: 56px;
+  height: 56px;
+  margin: 0 0 0.5rem;
+}
