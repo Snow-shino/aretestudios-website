@@ -34,7 +34,7 @@ Reporting is covered in [Event IDs and objective reporting](../event-ids/).
 
 ## Items and currency: Quest Inventory
 
-Implement **Quest Inventory** (`IADQQuestInventory`) on the pawn, controller, player state or one of their components, or call *Set Inventory Provider*. Call *Notify Inventory Changed* when the player's items change. Without it, collecting works from reports alone.
+Implement **Quest Inventory** (`IADQQuestInventory`) on the pawn, controller, player state or one of their components, or call *Set Inventory Provider*. Call *Notify Quest Items Changed* (or *Notify Inventory Changed* on the subsystem) when the player's items change. Without it, collecting works from reports alone. Step by step: [Connect your inventory](../how-to/connect-inventory/).
 
 | Function | Needed for |
 | --- | --- |
@@ -46,7 +46,7 @@ Implement **Quest Inventory** (`IADQQuestInventory`) on the pawn, controller, pl
 
 An empty currency name means your usual one; set its display name in **Project Settings > Plugins > Arete DiaQuest > Currency Name**.
 
-The demo's **Example Inventory (prototyping)** and **Example Item (prototyping)** assets are for trying the plugin. Replace them with your own inventory.
+The demo's Blueprint inventories (**BP_ADQ_Example_BackpackInventory**, **BP_ADQ_Example_BagInventory**), **Example Inventory (prototyping)** and **Example Item (prototyping)** assets are for trying the plugin and as references. Replace them with your own inventory.
 
 ## Experience, stats and other rewards
 
