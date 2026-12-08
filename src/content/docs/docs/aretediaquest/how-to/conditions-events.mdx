@@ -3,11 +3,9 @@ title: "How to: Use Conditions and Events"
 description: Step by step, make Arete DiaQuest dialogue and quests react to the game with conditions, and change the game with events.
 ---
 
-<img class="doc-icon" src="../../../../images/diaquest/icons/condition.svg" alt="" width="56" height="56" />
+import Shots from '../../../../../components/Shots.astro';
 
-:::note[Screenshot coming]
-A screenshot of conditions and events in the inspector will appear here.
-:::
+<img class="doc-icon" src="../../../../images/diaquest/icons/condition.svg" alt="" width="56" height="56" />
 
 **Conditions** decide whether something can happen. **Events** make something happen. Lines, choices, alternate starts, quest nodes and the Quest Reporter all use the same ones.
 
@@ -23,6 +21,11 @@ A screenshot of conditions and events in the inspector will appear here.
 | Quest | | *When Started / Completed / Failed* |
 
 Select the card, find the list in the inspector, click **+** and pick the type.
+
+<Shots items={[
+  { src: '/images/diaquest/conditions/cond-1-choice.png', alt: 'The demo shopkeeper choice Buy a charm selected: the Has Currency condition under Only Offered If, and the When Chosen events list', caption: '1. A choice, 2. Only Offered If with a Has Currency condition, 3. When Chosen events, 4. a card shows how many events it runs.' },
+  { src: '/images/diaquest/conditions/cond-2-your-own.png', alt: 'The Add menu with Arete Dialogue Condition and Arete Dialogue Event highlighted', caption: 'Your own: 1. Arete Dialogue Condition, 2. Arete Dialogue Event (see Your own, below).' },
+]} />
 
 ## Recipe: a choice the player can't afford
 

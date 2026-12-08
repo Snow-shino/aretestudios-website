@@ -3,9 +3,15 @@ title: "How to: Use Arete DiaQuest in Multiplayer"
 description: How Arete DiaQuest replicates quests and dialogue in listen-server and dedicated-server games - per-player quests, Shared quests, Run On, parties and testing.
 ---
 
+import Shots from '../../../../../components/Shots.astro';
+
 <img class="doc-icon" src="../../../../images/diaquest/icons/task.svg" alt="" width="56" height="56" />
 
 Arete DiaQuest works in single player, listen-server and dedicated-server games with no setup. The server owns all story state. Clients see a replicated copy and ask the server to change it.
+
+<Shots items={[
+  { src: '/images/diaquest/multiplayer/four-players.png', alt: 'Four Play In Editor windows: a listen server and three clients, each in a different conversation with its own quest tracker', caption: 'The demo with a listen server and three clients. Each player talks to someone different and keeps their own quest log.' },
+]} />
 
 ## Each player has their own story
 

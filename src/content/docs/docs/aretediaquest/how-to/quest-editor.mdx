@@ -3,13 +3,11 @@ title: "How to: Build a Quest"
 description: Step by step, build an Arete DiaQuest quest with steps, objectives, a branch, a stage and rewards.
 ---
 
+import Shots from '../../../../../components/Shots.astro';
+
 <img class="doc-icon" src="../../../../images/diaquest/icons/quest.svg" alt="" width="56" height="56" />
 
-:::note[Screenshot coming]
-A screenshot of the quest editor will appear here.
-:::
-
-This guide builds a quest: collect three herbs, then either deliver them or keep them.
+This guide builds a quest: collect three herbs, then either deliver them or keep them. Click any screenshot to see it full size.
 
 ## 1. Create the quest
 
@@ -17,6 +15,10 @@ This guide builds a quest: collect three herbs, then either deliver them or keep
 2. Double-click it. It opens as **Start → Step → Complete**.
 3. Click empty space (or Start) and fill in the quest's title and description in the inspector.
 
+<Shots items={[
+  { src: '/images/diaquest/quest/quest-1-add-menu.png', alt: 'Content Browser Add menu, Arete DiaQuest submenu, Arete Quest highlighted', caption: '1. + Add, 2. Arete DiaQuest, 3. Arete Quest' },
+  { src: '/images/diaquest/quest/quest-2-toolbar.png', alt: 'The quest editor toolbar with Add Step, Add Branch, Add Stage, Add Complete and Add Failed highlighted', caption: 'The toolbar: 1. Add Step, 2. Add Branch, 3. Add Stage, 4. Add Complete, 5. Add Failed.' },
+]} />
 ## 2. Give the step an objective
 
 1. Select the Step. Beside *Objectives*, click **+**, and choose **Collect Item** in the dropdown.
@@ -24,6 +26,9 @@ This guide builds a quest: collect three herbs, then either deliver them or keep
 
 Any of the eleven objective types works the same way. See the [objective list](../../node-reference/#objectives).
 
+<Shots items={[
+  { src: '/images/diaquest/quest/quest-3-objective.png', alt: 'A selected step in the quest graph and its Objectives list in the inspector', caption: '1. Select the step, 2. its objectives: type, text, what to match, and the count. This one is from the demo quest Left or Right.' },
+]} />
 ## 3. Add a choice of endings
 
 1. Drag from the Step's output to empty space and add a **Branch**.

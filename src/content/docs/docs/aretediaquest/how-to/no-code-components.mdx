@@ -3,12 +3,14 @@ title: "How to: Connect a Level Without Code"
 description: Use the Talk, Quest Reporter, Quest Area and Arete Dialogue Trigger components to connect Arete DiaQuest to a level with no Blueprint graphs.
 ---
 
+import Shots from '../../../../../components/Shots.astro';
+
 <img class="doc-icon" src="../../../../images/diaquest/icons/quest-reporter.svg" alt="" width="56" height="56" />
 
-:::note[Screenshot coming]
-A screenshot of the Talk and Quest Reporter components in the Details panel will appear here.
-:::
-
+<Shots items={[
+  { src: '/images/diaquest/level/talk-component.png', alt: 'The demo Guide Blueprint: the Talk component selected, with its Dialogue and Talk When settings', caption: 'Talk on the demo Guide. 1. Add, 2. Talk, then set its Dialogue.' },
+  { src: '/images/diaquest/level/reporter-component.png', alt: 'The demo Herb Blueprint: the Quest Reporter component selected, with Kind, Report When, Asset and Destroy After Report', caption: 'Quest Reporter on the demo herb: Item Collected, Player Touches, Destroy After Report.' },
+]} />
 Four pieces connect a level to dialogue and quests without writing Blueprint graphs.
 
 ## An NPC that talks: Talk

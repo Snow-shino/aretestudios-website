@@ -3,11 +3,15 @@ title: "How to: Add Text Effects, Typewriter and Portraits"
 description: Make Arete DiaQuest lines feel alive with typewriter profiles, animated text effects, input icons and animated flipbook portraits.
 ---
 
+import Shots from '../../../../../components/Shots.astro';
+
 <img class="doc-icon" src="../../../../images/diaquest/icons/dialogue.svg" alt="" width="56" height="56" />
 
-:::note[Screenshot coming]
-A screenshot of animated text and a flipbook portrait in the dialogue box will appear here.
-:::
+<Shots items={[
+  { src: '/images/diaquest/hud/emotion-8.png', alt: 'The Guide with the Happy portrait', caption: 'Happy' },
+  { src: '/images/diaquest/hud/emotion-9.png', alt: 'The Guide with the Angry portrait', caption: 'Angry' },
+  { src: '/images/diaquest/hud/emotion-11.png', alt: 'The Guide with the Surprised portrait', caption: 'Surprised. One speaker, an emotion per line (see D_Example_Emotions in the demo).' },
+]} />
 
 ## Give a character a voice with the typewriter
 
@@ -30,9 +34,11 @@ Tags: `<wave>`, `<shake>`, `<shake_scared>`, `<rainbow>`, `<outburst>`. Tune the
 
 ## Show button prompts in text
 
-1. Create an **Arete Input Icon Set** (Add > Arete DiaQuest).
+1. Create an **Arete Button Prompt Icons** asset (Add > Arete DiaQuest).
 2. Add entries such as `Confirm` with keyboard/mouse and controller textures.
 3. Assign it to the rich text block and write `Press <input id="Confirm"/> to continue.`
+
+The prompt follows the player's last input: press a key or move the mouse and it shows the keyboard art, touch a gamepad and it switches to the controller art on the spot. To choose yourself, untick **Auto Detect Input Method** on the dialogue box and call **Set Dialogue Input Method**.
 
 ## Animated portraits
 

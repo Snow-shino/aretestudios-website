@@ -3,12 +3,13 @@ title: "How to: Use GAS and AI Movement"
 description: Use Arete DiaQuest with the Gameplay Ability System, and make characters follow or walk somewhere from dialogue with built-in movement, a Behavior Tree or StateTree.
 ---
 
+import Shots from '../../../../../components/Shots.astro';
+
 <img class="doc-icon" src="../../../../images/diaquest/icons/event.svg" alt="" width="56" height="56" />
 
-:::note[Screenshot coming]
-A screenshot of the AI Movement Bridge in the Details panel will appear here.
-:::
-
+<Shots items={[
+  { src: '/images/diaquest/level/ai-bridge-component.png', alt: 'The demo Companion Blueprint: the AI Movement Bridge component selected, with its Driver set to Built-in', caption: 'The demo companion. 1. Add, 2. the AI Movement Bridge component: pick the Driver (Built-in, Behavior Tree, StateTree or Custom).' },
+]} />
 Both are optional.
 
 ## Gameplay Ability System
