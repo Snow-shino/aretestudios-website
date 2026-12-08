@@ -5,10 +5,6 @@ description: Save and load Arete DiaQuest progress, and translate dialogue, ques
 
 <img class="doc-icon" src="../../../../images/diaquest/icons/quest.svg" alt="" width="56" height="56" />
 
-:::note[Screenshots coming]
-Step-by-step screenshots of the Translations window will appear here.
-:::
-
 ## Save and load
 
 ### The quick way
@@ -33,15 +29,21 @@ The **Translations** window takes every dialogue line, choice, speaker name, que
 
 Open it from **Window > Arete DiaQuest > Translations**.
 
+<img src="../../../../images/diaquest/localization/step-1.png" alt="Window menu, Arete DiaQuest group, Translations entry highlighted" width="576" />
+
 ### 1. Choose languages
 
 Click **+ Add a language...** and pick each language your game will ship in. The list shows how many lines each language has translated.
+
+<img src="../../../../images/diaquest/localization/step-2.png" alt="Translations window: the language list with progress, and the Add a language list open" width="622" />
 
 ### 2. Export for translators
 
 Click **Export Spreadsheets**. DiaQuest finds every text in the project and writes one file per language to the `Translations` folder in your project, named like `Spanish (es).csv`. **Open Translations Folder** takes you there.
 
 Run it again whenever you write new lines. Translations already typed are kept.
+
+<img src="../../../../images/diaquest/localization/step-3.png" alt="The Export Spreadsheets button and the result message under it" width="622" />
 
 ### 3. Translate
 
@@ -50,20 +52,32 @@ Send the `.csv` files to your translators. Each row has five columns:
 | Column | What it is |
 | --- | --- |
 | Key (do not change) | How the game finds this text |
-| Where | The dialogue, quest or widget the text comes from |
+| Where | The dialogue, quest or widget the text comes from, and what it is (dialogue line, choice, speaker name, quest title) |
 | Original | The text in your language |
 | **Translation** | The only column translators fill in |
 | Notes | Context for the translator |
+
+<img src="../../../../images/diaquest/localization/step-4.png" alt="The Spanish spreadsheet open in Excel, with the Translation column highlighted" width="1528" />
+
+Keep markup such as `<wave>...</>` and placeholders such as `{0}` in the translation, as in the original.
 
 Professional translators who prefer PO tools can use the `.po` files in `Translations/PO` instead.
 
 ### 4. Import translations
 
-Put the filled-in files back in the `Translations` folder with the same names and click **Import Translations**. DiaQuest imports them and rebuilds the game's language files.
+Put the filled-in files back in the `Translations` folder with the same names and click **Import Translations**. DiaQuest imports them and rebuilds the game's language files. The result shows under the button, and the language list shows the new progress.
+
+<img src="../../../../images/diaquest/localization/step-5.png" alt="The Import Translations button, its result message, and the updated progress bar" width="622" />
 
 ### 5. Preview
 
 Pick a language under **Preview** to see the editor and Play In Editor in it.
+
+<img src="../../../../images/diaquest/localization/step-6-preview.png" alt="Preview set to español" width="622" />
+
+Press Play: dialogue, speaker names and the HUD show in that language.
+
+<img src="../../../../images/diaquest/localization/step-6.png" alt="The example demo in Play In Editor, in Spanish: the quest HUD and the Guide's dialogue" width="1571" />
 
 ### Let players change language
 
