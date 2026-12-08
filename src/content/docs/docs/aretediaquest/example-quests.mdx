@@ -27,7 +27,7 @@ The demo now also has stations for a shopkeeper, a memory stone, a stage, a trai
 
 1. Walk up to the Guide. The **Talk** component starts `D_Example_QuestGiver`, and the Guide's portrait animates from a flipbook.
 2. Continue to the offer and pick *Accept*. The choice's **Start Quest** event starts `AQ_Example_CollectItem`, and the quest log shows it.
-3. Pick up three of the five herbs. Each herb reports itself when touched (Item Collected, name `Herb`) and is added to the Example Inventory. The third herb completes the quest.
+3. Pick up three of the five herbs. Each herb reports itself when touched (Item Collected, name `Herb`) and is added to the player's example inventory. The third herb completes the quest.
 4. Go back. An **alternate start** with **Quest State** (Completed) picks the reward line, which gives an example **Charm** item (**Give Item**) and 25 coins (**Give Currency**).
 5. Walk away and come back. **Only Once** stops a second reward; you get a farewell instead.
 

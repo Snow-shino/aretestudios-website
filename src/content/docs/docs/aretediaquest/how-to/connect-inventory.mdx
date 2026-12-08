@@ -23,9 +23,18 @@ Implement **Quest Inventory** on the player's pawn, controller, player state, or
 
 Each item function receives a **Quest Target**: how the objective or event names the item (**Match By** an Asset, a Class, a Gameplay Tag or a Name) plus that value. Answer in whichever form your inventory uses. An empty currency name means your usual currency; the editors call it by **Project Settings > Plugins > Arete DiaQuest > Currency Name**.
 
-When the player's items change, call **Notify Inventory Changed** on the Arete Quest Subsystem so Collect Item objectives recount.
+When the player's items change, call **Notify Quest Items Changed** so Collect Item objectives and Has Item conditions update.
 
-**Want a working reference?** The **Example Inventory (prototyping)** component implements Quest Inventory and Quest Rewards. The demo map uses it on its player controller, and you can use it while prototyping until your real inventory is connected.
+## Two working examples
+
+The demo ships two Blueprint inventories in **Plugins > Arete DiaQuest Content > Examples > Actors > Inventory**, one for each common shape. Open either one: every function has a comment and is only a few nodes.
+
+| Example | For | Stores | On |
+| --- | --- | --- | --- |
+| **BP_ADQ_Example_BackpackInventory** | Third or first person | **Slots**: a list of item assets, one per slot, up to **Max Slots**; **Coins** | BP_ADQ_Example_Character |
+| **BP_ADQ_Example_BagInventory** | Top-down | **Items**: a map of item ID to how many; **Coins** | BP_ADQ_Example_TopDownCharacter |
+
+The demo player controller also has the C++ **Example Inventory (prototyping)** component. Its **Provide Items** is turned off, so the Blueprint examples answer for items and coins while it keeps handing out experience and custom rewards. You can use it on its own while prototyping, until your real inventory is connected.
 
 <Shots items={[
   { src: '/images/diaquest/inventory/inv-3-example.png', alt: 'The demo player controller Blueprint with the Example Inventory component selected, showing Items, Coins, Experience and Custom Rewards', caption: 'The demo player controller: 1. the Example Inventory component, 2. its items, coins, experience and rewards.' },
@@ -33,18 +42,24 @@ When the player's items change, call **Notify Inventory Changed** on the Arete Q
 
 No inventory yet? Collect Item objectives still advance from reports (for example a **Quest Reporter** on each pickup). Give and take events do nothing and log a warning until something implements Quest Inventory.
 
-### Recipe: a Blueprint inventory bridge
+## Connect your own inventory, step by step
 
-1. Open the Blueprint that owns your inventory (or create an Actor Component Blueprint that talks to it).
-2. In **Class Settings > Implemented Interfaces**, add **Quest Inventory**.
-3. Open **Count Quest Items**. Look up the item from the Quest Target (for example by its Asset or Name) and return how many the player holds.
-4. Open **Take Quest Items** and **Give Quest Items**. Remove or add the items in your inventory and return true. Return false, and change nothing, when there are too few to take.
-5. Do the same for **Get Quest Currency** and **Change Quest Currency** if your game has money.
-6. Add the component to the player controller or pawn, and call **Notify Inventory Changed** from your inventory's "changed" event.
+Your inventory stays yours. The helpers below are in the Blueprint menu under **Arete DiaQuest > Inventory**.
+
+1. **Add the interface.** Open your inventory Blueprint (a component, the pawn or the controller). Click **Class Settings**, then under **Implemented Interfaces** click **Add** and pick **Quest Inventory**. The five functions appear under **Interfaces** in **My Blueprint**.
+2. **Answer Count Quest Items.** Its **Item** input says which item the quest means (by asset, class, Gameplay Tag or name).
+   - A list of item assets or objects: use **Count Quest Items In List** (the backpack does this).
+   - A map of item IDs to amounts: use **Count Quest Items In Map** (the bag does this).
+   - Anything else (structs, data tables): loop over your items, ask **Quest Item Matches** with what you know of each one (its asset, ID or tags), and add up the matches.
+3. **Answer Take Quest Items.** All or nothing: if there are fewer than **Count**, return false and take nothing. **Take Quest Items From List** and **Take Quest Items From Map** do this for you.
+4. **Answer Give Quest Items.** **Load Quest Item Asset** gives you the asset to add (the backpack). **Get Quest Item ID** gives you a name (the bag). Return false when you cannot give it, for example when there is no room.
+5. **Answer the currency functions.** **Get Quest Currency** returns how much the player has. **Change Quest Currency** adds **Amount** (a negative amount takes) and returns false, changing nothing, when it would go below zero. Ignore **Currency** if your game has only one.
+6. **Tell quests when items change.** Call **Notify Quest Items Changed** after anything adds or takes items, including your own pickups and shops. Its **Message** is optional; the prototype HUD shows it (such as "Received: Herb").
+7. **Make it the inventory quests ask.** Call **Use As Quest Inventory** on Begin Play. Without it, quests use the first Quest Inventory they find on the pawn, controller, player state or their components, which is fine when there is only one.
 
 <Shots items={[
-  { src: '/images/diaquest/inventory/inv-1-class-settings.png', alt: 'A Blueprint with Class Settings open and Quest Inventory added under Implemented Interfaces', caption: 'Step 2: 1. Class Settings, 2. Implemented Interfaces > Add, search Quest Inventory, 3. it shows as ADQQuest Inventory.' },
-  { src: '/images/diaquest/inventory/inv-2-functions.png', alt: 'The interface functions listed under Interfaces in My Blueprint, and the Count Quest Items function graph open', caption: 'Steps 3 to 5: 1. the five functions appear under Interfaces, 2. double-click one to fill it in. Item is the Quest Target; return the count.' },
+  { src: '/images/diaquest/inventory/inv-1-class-settings.png', alt: 'A Blueprint with Class Settings open and Quest Inventory added under Implemented Interfaces', caption: 'Step 1: 1. Class Settings, 2. Implemented Interfaces > Add, search Quest Inventory, 3. it shows as ADQQuest Inventory.' },
+  { src: '/images/diaquest/inventory/inv-2-functions.png', alt: 'The interface functions listed under Interfaces in My Blueprint, and the Count Quest Items function graph open', caption: 'Steps 2 to 5: 1. the five functions appear under Interfaces, 2. double-click one to fill it in. Item is the Quest Target; return the count.' },
 ]} />
 
 Now a dialogue choice with **Has Item** and **Take Item**, or a quest with a **Deliver Item** objective, works against your inventory.
@@ -69,7 +84,7 @@ A stat is named by a Name, a Gameplay Tag or both: answer whichever your game us
 1. Make a Game Instance Subsystem that implements Quest Inventory, Quest Rewards and Player Stats.
 2. In its `Initialize`, get the Arete Quest Subsystem with `Collection.InitializeDependency`, then call `SetInventoryProvider` and `AddGameAdapter` with `this`.
 3. Answer each function from your own inventory, XP and stats owners.
-4. Call `NotifyInventoryChanged` when the player's items change.
+4. Call **Notify Inventory Changed** on the Arete Quest Subsystem when the player's items change.
 
 In multiplayer, these functions are called on the server for the player concerned. Change state only where your game has authority. See [Multiplayer](../multiplayer/).
 
