@@ -41,7 +41,7 @@ export default defineConfig({
             {
               label: 'How-to Guides',
               items: [
-                { label: 'Write a Dialogue', slug: 'docs/aretediaquest/how-to/dialogue-editor' },
+                { label: 'Make Dialogue', slug: 'docs/aretediaquest/how-to/dialogue-editor' },
                 { label: 'Build a Quest', slug: 'docs/aretediaquest/how-to/quest-editor' },
                 { label: 'Quest Explorer', slug: 'docs/aretediaquest/how-to/quest-explorer' },
                 { label: 'Conditions & Events', slug: 'docs/aretediaquest/how-to/conditions-events' },

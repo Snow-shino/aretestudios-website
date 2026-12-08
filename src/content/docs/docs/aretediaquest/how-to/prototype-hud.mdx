@@ -3,12 +3,14 @@ title: "How to: Use and Restyle the Prototype HUD"
 description: Show Arete DiaQuest dialogue and quests on screen with the prototype HUD, restyle it, or replace it with your own Widget Blueprints.
 ---
 
+import Shots from '../../../../../components/Shots.astro';
+
 <img class="doc-icon" src="../../../../images/diaquest/icons/logo.svg" alt="" width="56" height="56" />
 
-:::note[Screenshot coming]
-A screenshot of the prototype dialogue box and quest log in play will appear here.
-:::
-
+<Shots items={[
+  { src: '/images/diaquest/hud/hud-1-dialogue.png', alt: 'The prototype dialogue box in play: the Guide portrait, name and line, with the continue hint', caption: 'The prototype dialogue box: portrait, speaker name, the line and a continue hint.' },
+  { src: '/images/diaquest/hud/hud-2-tracker.png', alt: 'The quest tracker in the top left showing Herbs for the Healer, and the Press E to talk prompt over the Guide', caption: '1. The quest tracker after accepting a quest, 2. the talk prompt.' },
+]} />
 ## Turn it on
 
 1. Open your game mode (or **World Settings > Game Mode Override**).

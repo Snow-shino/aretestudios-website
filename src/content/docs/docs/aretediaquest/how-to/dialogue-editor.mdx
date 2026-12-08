@@ -1,26 +1,34 @@
 ---
-title: "How to: Write a Dialogue"
-description: Step by step, write a branching conversation in the Arete DiaQuest dialogue editor with speakers, portraits, choices and alternate starts.
+title: "How to Make Dialogue"
+description: Step by step, make a branching conversation in the Arete DiaQuest dialogue editor with speakers, portraits, choices and alternate starts.
 ---
+
+import Shots from '../../../../../components/Shots.astro';
 
 <img class="doc-icon" src="../../../../images/diaquest/icons/dialogue.svg" alt="" width="56" height="56" />
 
-:::note[Screenshot coming]
-A screenshot of the dialogue editor will appear here.
-:::
-
-This guide builds a short conversation: a greeting, two choices, and a different greeting the second time you talk.
+This guide builds a short conversation: a greeting, two choices, and a different greeting the second time you talk. Click any screenshot to see it full size.
 
 ## 1. Create the dialogue
 
-1. In the Content Browser, choose **Add > Arete DiaQuest > Arete Dialogue**. Name it, for example `D_Shopkeeper`.
+1. In the Content Browser, click **+ Add**, then **Arete DiaQuest > Arete Dialogue**. Name it, for example `D_Shopkeeper`.
 2. Double-click it. The editor has an outline on the left, cards in the middle, the inspector on the right, and a problems list at the bottom.
+
+<Shots items={[
+  { src: '/images/diaquest/dialogue/make-1-add-menu.png', alt: 'Content Browser Add menu, Arete DiaQuest submenu, Arete Dialogue highlighted', caption: '1. + Add, 2. Arete DiaQuest, 3. Arete Dialogue' },
+  { src: '/images/diaquest/dialogue/make-2-asset.png', alt: 'The new D_Shopkeeper dialogue asset in the Content Browser', caption: 'The new dialogue. Double-click to open it.' },
+  { src: '/images/diaquest/dialogue/make-3-editor.png', alt: 'The empty dialogue editor with the Add Line, Add Choice and Dialogue Settings buttons highlighted', caption: 'A new dialogue starts with only Start. 1. Add Line, 2. Add Choice, 3. Dialogue Settings.' },
+]} />
 
 ## 2. Add a speaker
 
-1. Open **Dialogue Settings > Speakers** and add one.
+1. Click **Dialogue Settings** and open **Speakers**. Click **+** to add one.
 2. Set **Speaker ID** (`Shopkeeper`), a **display name**, and optionally a **portrait** (a texture or a Paper2D flipbook).
 3. Pick a **Graph Node Color**. Lines by this speaker are tinted with it, so long conversations are easy to scan.
+
+<Shots items={[
+  { src: '/images/diaquest/dialogue/make-4-speakers.png', alt: 'Dialogue Settings button and the Speakers list in the inspector', caption: '1. Dialogue Settings, 2. + adds a speaker, 3. Speaker ID and display name, 4. portrait (texture or flipbook), 5. Graph Node Color.' },
+]} />
 
 ## 3. Write lines and choices
 
@@ -35,6 +43,10 @@ New cards are placed after the selected one and connected for you, and a new lin
 
 Select a line or choice and, in the inspector, add **events** (for example **Set Flag** or **Start Quest**) or **conditions** (*Only If* on a line, *Only Offered If* on a choice). See [How to: Use Conditions and Events](../conditions-events/).
 
+<Shots items={[
+  { src: '/images/diaquest/dialogue/make-5-lines.png', alt: 'The example shopkeeper conversation: a selected line, its choices, and the Only If and Events sections in the inspector', caption: 'The demo shopkeeper. 1. Add Line, 2. Add Choice, 3. conditions (Only If) and events for the selected line.' },
+]} />
+
 ## 5. Greet returning players differently
 
 1. Click **Add Alternate Start** and drag its wire to a new line, "Back again?".
@@ -45,6 +57,10 @@ The next time the player talks, the alternate start wins. More patterns are in [
 ## 6. Check the problems list
 
 The list at the bottom updates as you work. Click a row to jump to its card. When it says *No problems*, the dialogue is ready.
+
+<Shots items={[
+  { src: '/images/diaquest/dialogue/make-6-problems.png', alt: 'The problems list saying Connect Start to the first line', caption: 'A brand-new dialogue has one problem until Start is connected to a line.' },
+]} />
 
 ## 7. Try it
 

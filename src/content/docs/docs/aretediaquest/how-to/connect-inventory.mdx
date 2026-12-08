@@ -3,6 +3,8 @@ title: "How to: Connect Your Own Inventory, Stats and Rewards"
 description: Plug any inventory, currency, XP or stats system into Arete DiaQuest with the Quest Inventory, Quest Rewards and Player Stats interfaces, in Blueprint or C++.
 ---
 
+import Shots from '../../../../../components/Shots.astro';
+
 <img class="doc-icon" src="../../../../images/diaquest/icons/quest-reporter.svg" alt="" width="56" height="56" />
 
 Arete DiaQuest has no inventory, money, XP or stats of its own. It asks your game through three small interfaces, so it works with whatever inventory system you already use: your own, one from Fab, or a GAS setup. Implement only the functions you need.
@@ -23,7 +25,11 @@ Each item function receives a **Quest Target**: how the objective or event names
 
 When the player's items change, call **Notify Inventory Changed** on the Arete Quest Subsystem so Collect Item objectives recount.
 
-**Want a working reference?** The **Example Inventory (prototyping)** component implements Quest Inventory and Quest Rewards. The demo map uses it, and you can use it while prototyping until your real inventory is connected.
+**Want a working reference?** The **Example Inventory (prototyping)** component implements Quest Inventory and Quest Rewards. The demo map uses it on its player controller, and you can use it while prototyping until your real inventory is connected.
+
+<Shots items={[
+  { src: '/images/diaquest/inventory/inv-3-example.png', alt: 'The demo player controller Blueprint with the Example Inventory component selected, showing Items, Coins, Experience and Custom Rewards', caption: 'The demo player controller: 1. the Example Inventory component, 2. its items, coins, experience and rewards.' },
+]} />
 
 No inventory yet? Collect Item objectives still advance from reports (for example a **Quest Reporter** on each pickup). Give and take events do nothing and log a warning until something implements Quest Inventory.
 
@@ -35,6 +41,11 @@ No inventory yet? Collect Item objectives still advance from reports (for exampl
 4. Open **Take Quest Items** and **Give Quest Items**. Remove or add the items in your inventory and return true. Return false, and change nothing, when there are too few to take.
 5. Do the same for **Get Quest Currency** and **Change Quest Currency** if your game has money.
 6. Add the component to the player controller or pawn, and call **Notify Inventory Changed** from your inventory's "changed" event.
+
+<Shots items={[
+  { src: '/images/diaquest/inventory/inv-1-class-settings.png', alt: 'A Blueprint with Class Settings open and Quest Inventory added under Implemented Interfaces', caption: 'Step 2: 1. Class Settings, 2. Implemented Interfaces > Add, search Quest Inventory, 3. it shows as ADQQuest Inventory.' },
+  { src: '/images/diaquest/inventory/inv-2-functions.png', alt: 'The interface functions listed under Interfaces in My Blueprint, and the Count Quest Items function graph open', caption: 'Steps 3 to 5: 1. the five functions appear under Interfaces, 2. double-click one to fill it in. Item is the Quest Target; return the count.' },
+]} />
 
 Now a dialogue choice with **Has Item** and **Take Item**, or a quest with a **Deliver Item** objective, works against your inventory.
 

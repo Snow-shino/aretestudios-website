@@ -1,0 +1,47 @@
+---
+/**
+ * A row of up to three screenshots with captions. Rows stack on narrow screens,
+ * and each picture opens full size when clicked.
+ *
+ * <Shots items={[{ src: '/images/x.png', alt: '...', caption: '1. Right-click' }]} />
+ */
+interface Shot { src: string; alt: string; caption?: string }
+interface Props { items: Shot[]; wide?: boolean }
+const { items, wide = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const url = (s: string) => (s.startsWith('/') ? base + s : s);
+---
+<div class:list={['doc-shots', { 'doc-shots--wide': wide }]} style={`--shot-cols:${Math.min(items.length, 3)}`}>
+  {items.map((s) => (
+    <figure>
+      <a href={url(s.src)} class="doc-shot-link" aria-label={`Open full size: ${s.alt}`}>
+        <img src={url(s.src)} alt={s.alt} loading="lazy" />
+      </a>
+      {s.caption && <figcaption>{s.caption}</figcaption>}
+    </figure>
+  ))}
+</div>
+
+<dialog class="doc-shot-viewer" aria-label="Screenshot">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <img alt="" />
+</dialog>
+
+<script>
+  // One viewer is enough for the whole page; extra copies from other rows are removed.
+  const viewers = document.querySelectorAll<HTMLDialogElement>('dialog.doc-shot-viewer');
+  viewers.forEach((v, i) => i > 0 && v.remove());
+  const viewer = viewers[0];
+  const big = viewer?.querySelector('img');
+  document.querySelectorAll<HTMLAnchorElement>('a.doc-shot-link').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      if (!viewer || !big) return;
+      e.preventDefault();
+      const img = a.querySelector('img');
+      big.src = a.href;
+      big.alt = img?.alt ?? '';
+      viewer.showModal();
+    });
+  });
+  viewer?.addEventListener('click', (e) => { if (e.target === viewer || e.target === big) viewer.close(); });
+</script>
