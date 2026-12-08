@@ -1,0 +1,52 @@
+---
+title: "How to: Use Arete DiaQuest in Multiplayer"
+description: How Arete DiaQuest replicates quests and dialogue in listen-server and dedicated-server games - per-player quests, Shared quests, Run On, parties and testing.
+---
+
+<img class="doc-icon" src="../../../../images/diaquest/icons/task.svg" alt="" width="56" height="56" />
+
+Arete DiaQuest works in single player, listen-server and dedicated-server games with no setup. The server owns all story state. Clients see a replicated copy and ask the server to change it.
+
+## Each player has their own story
+
+By default every player has their own quest log, flags, numbers and dialogue progress. On the server these are kept per player, so they survive level travel and reconnects.
+
+On a client, read the subsystems as usual (*Get Active Quests*, *Get Flag*, *On Quest Changed*...). They are mirrors filled from the server. Calling something that changes state on a client (Start Quest, Set Flag, a report...) sends it to the server, which applies it to that player and replicates the result back.
+
+## Share a quest with the party
+
+Open a quest asset and tick **Shared (Multiplayer)**. It becomes one quest owned by the server and seen by every player. Any party member's reports advance it, and its events run once for each party member, so a Give Item reward gives everyone one.
+
+## Dialogue
+
+The **ADQ Dialogue Component** runs the conversation on the server and replicates the current line and choices to that player only. Conditions and events are checked and run on the server against that player's state. The client shows the line, the typewriter and the choices, and its Advance and Select Choice calls go to the server.
+
+## Choose where an event runs
+
+Every event has **Run On (Multiplayer)** in its advanced details:
+
+| Run On | Use for |
+| --- | --- |
+| Server (default) | Anything that changes game state: give item, start quest, set flag, move an actor |
+| Owning Client | Cosmetic, local-only effects. Play Sound and Play Animation default to this |
+| Server and Owning Client | Both |
+
+In single player every event simply runs.
+
+## Triggers and reports
+
+**Talk**, **Arete Dialogue Trigger**, **Quest Reporter** and **Quest Area** react on the server to any player's pawn and report for that player and their party. A dialogue trigger marked "once" plays once per player.
+
+## Use your own party system
+
+By default every player is in one party. To use your own parties, implement **Party Provider** (*Get Party Members*) on your Game State, Game Mode or one of their components, or call *Set Party Provider* on the Arete DiaQuest Network Subsystem.
+
+## Lock down client changes
+
+**Project Settings > Plugins > Arete DiaQuest > Multiplayer > Accept Client Story Changes** is on by default. Turn it off if clients must never change story state directly, so only server-side logic and dialogue can.
+
+## Test it
+
+Play In Editor as **Listen Server** with 3 players. The automation test `AreteDiaQuest.Multiplayer.ListenServerTwoClients` checks per-player isolation, replication to the right client, a Shared quest across players and a dialogue driven from a client.
+
+Connecting an inventory? Your Quest Inventory functions are called on the server for the player concerned. See [Connect your own inventory](../connect-inventory/).

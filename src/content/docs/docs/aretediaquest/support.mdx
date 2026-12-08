@@ -19,7 +19,7 @@ No. Everything can be authored and connected in Blueprint: the editors, the Talk
 
 ### Does it work in multiplayer?
 
-Not yet. Progress lives on the machine whose player makes it, and events run there. Nothing is replicated.
+Yes. Listen-server and dedicated-server games work with no setup. The server owns story state, each player has their own quests by default, and a quest can be marked Shared. See [Multiplayer](../how-to/multiplayer/).
 
 ### Does DiaQuest have its own inventory, XP or stats?
 
@@ -97,9 +97,8 @@ When the plugin is in the project's `Plugins` folder rather than installed from 
 
 ## Known issues and limitations
 
-- **No replication.** Quest and dialogue progress is local to the machine whose player makes it.
 - **Following is not saved.** Start Follow again after loading.
-- **Play Sound** and **Play Animation** run on this machine only.
+- **Play Sound** and **Play Animation** run on the owning client by default (set **Run On** to change it).
 - **Unreal Engine 5.8 only** for now. Older engine versions would need their own build and test.
 - Mac and Linux binaries come from Fab's own compile; local testing has been on Win64.
 - Text effects do not nest with each other or with `<b>` and `<i>`.
