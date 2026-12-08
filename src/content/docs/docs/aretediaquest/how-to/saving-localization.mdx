@@ -1,12 +1,12 @@
 ---
 title: "How to: Save Progress and Translate Dialogue"
-description: Save and load Arete DiaQuest quest, dialogue and story progress, and translate dialogue and quests into other languages.
+description: Save and load Arete DiaQuest progress, and translate dialogue, quests and HUD text with the Translations window - spreadsheets for translators, no Unreal needed.
 ---
 
 <img class="doc-icon" src="../../../../images/diaquest/icons/quest.svg" alt="" width="56" height="56" />
 
-:::note[Screenshot coming]
-A screenshot of the localization workflow will appear here.
+:::note[Screenshots coming]
+Step-by-step screenshots of the Translations window will appear here.
 :::
 
 ## Save and load
@@ -27,19 +27,48 @@ Store these three in your save game and load all three:
 
 Saves store IDs, so never change a Quest, Stage, Objective or node ID after release. Following (Follow event) is not saved; start it again after loading.
 
-## Translate dialogue
+## Translate your game
 
-All player-facing text in DiaQuest is `FText`, so it uses Unreal's own localization.
+The **Translations** window takes every dialogue line, choice, speaker name, quest text and HUD text in your project, and turns it into one spreadsheet per language. Translators fill in a column in Excel, Google Sheets or LibreOffice. They never open Unreal.
 
-1. On each dialogue, set **Dialogue ID** and **Localization Namespace** (and optionally a key prefix).
-2. Run **Apply Stable Localization Keys** on the dialogue. Every line, choice and speaker name gets a key such as `DialogueID.NodeID.Text`.
-3. Open **Tools > Localization Dashboard**. Add your languages, and add the folders that hold your dialogues and quests to the gather paths.
-4. Click **Gather Text**, then **Export Text**. Unreal writes one `.po` file per language.
-5. Translate the `.po` files (any PO editor works, and translators don't need Unreal).
-6. Click **Import Text**, then **Compile Text**.
+Open it from **Window > Arete DiaQuest > Translations**.
 
-Run step 2 again after renaming IDs.
+### 1. Choose languages
 
-:::note[Coming soon]
-Simpler localization tools for translators are being added to the plugin. This page will be updated with them when they are released.
-:::
+Click **+ Add a language...** and pick each language your game will ship in. The list shows how many lines each language has translated.
+
+### 2. Export for translators
+
+Click **Export Spreadsheets**. DiaQuest finds every text in the project and writes one file per language to the `Translations` folder in your project, named like `Spanish (es).csv`. **Open Translations Folder** takes you there.
+
+Run it again whenever you write new lines. Translations already typed are kept.
+
+### 3. Translate
+
+Send the `.csv` files to your translators. Each row has five columns:
+
+| Column | What it is |
+| --- | --- |
+| Key (do not change) | How the game finds this text |
+| Where | The dialogue, quest or widget the text comes from |
+| Original | The text in your language |
+| **Translation** | The only column translators fill in |
+| Notes | Context for the translator |
+
+Professional translators who prefer PO tools can use the `.po` files in `Translations/PO` instead.
+
+### 4. Import translations
+
+Put the filled-in files back in the `Translations` folder with the same names and click **Import Translations**. DiaQuest imports them and rebuilds the game's language files.
+
+### 5. Preview
+
+Pick a language under **Preview** to see the editor and Play In Editor in it.
+
+### Let players change language
+
+Add the **Set Language** event to a menu choice or a dialogue choice (such as "Speak Spanish"). It switches the game's language and can remember the choice for the next start. The **Language Is** condition shows lines only in a given language. In Blueprint, Unreal's *Set Current Culture* works too.
+
+### Stable keys
+
+Every line, choice and speaker name gets a stable key automatically (Project Settings > Plugins > Arete DiaQuest > Localization > **Auto Stable Localization Keys**, on by default), so editing a line keeps its key and its translation can be updated rather than lost. Advanced users can still use Unreal's Localization Dashboard; the keys work the same there.

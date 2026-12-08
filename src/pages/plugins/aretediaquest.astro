@@ -110,13 +110,51 @@ Your game
           <a class="card card-link" href={url('/docs/aretediaquest/how-to/saving-localization')}>
             <img class="feature-icon" src={url('/images/diaquest/icons/quest.svg')} alt="" width="40" height="40" />
             <h3>Saving and localization</h3>
-            <p>Quest, dialogue and story save data with stable IDs. All player-facing text is FText with stable localization keys.</p>
+            <p>One-call saving, or save data for your own system. A Translations window exports spreadsheets for translators and imports them back: no Unreal needed to translate.</p>
             <span class="card-more">How to →</span>
           </a>
           <a class="card card-link" href={url('/docs/aretediaquest/how-to/gas-ai')}>
             <img class="feature-icon" src={url('/images/diaquest/icons/event.svg')} alt="" width="40" height="40" />
             <h3>Optional GAS and AI</h3>
             <p>Gameplay Ability System conditions and events, and Follow / Move To events driven by built-in movement, a Behavior Tree or StateTree.</p>
+            <span class="card-more">How to →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Plugs into your game</p>
+            <h2>Bring your own inventory, stats and AI.</h2>
+          </div>
+          <p>DiaQuest has no inventory, XP or AI of its own to fight with yours. Small interfaces connect the systems you already have, in Blueprint or C++.</p>
+        </div>
+        <div class="grid two">
+          <a class="card card-link" href={url('/docs/aretediaquest/how-to/connect-inventory')}>
+            <img class="feature-icon" src={url('/images/diaquest/icons/quest-reporter.svg')} alt="" width="40" height="40" />
+            <h3>Works with any inventory system</h3>
+            <p>Implement the <strong>Quest Inventory</strong> interface's five functions (count, take and give items, read and change currency) on your pawn, controller, player state or a component. Give Item, Take Item, Has Item, Deliver Item and the currency events then use your inventory. No inventory yet? Collect objectives work from reports alone.</p>
+            <span class="card-more">How to →</span>
+          </a>
+          <a class="card card-link" href={url('/docs/aretediaquest/how-to/connect-inventory')}>
+            <img class="feature-icon" src={url('/images/diaquest/icons/condition.svg')} alt="" width="40" height="40" />
+            <h3>Your XP, stats and rewards</h3>
+            <p><strong>Quest Rewards</strong> and <strong>Player Stats</strong> connect Give Experience, Give Custom Reward, Change Stat and the Stat condition to your own progression. Using GAS? The GAS Player Stats component answers from attributes with no code.</p>
+            <span class="card-more">How to →</span>
+          </a>
+          <a class="card card-link" href={url('/docs/aretediaquest/how-to/gas-ai')}>
+            <img class="feature-icon" src={url('/images/diaquest/icons/event.svg')} alt="" width="40" height="40" />
+            <h3>Behavior Trees, StateTree or your own AI</h3>
+            <p>Follow, Stop Following and Move To run through the <strong>Arete AI Movement Bridge</strong>: built-in movement, Blackboard keys for your Behavior Tree, or StateTree events with a ready-made task. Fully custom AI implements Movement Receiver.</p>
+            <span class="card-more">How to →</span>
+          </a>
+          <a class="card card-link" href={url('/docs/aretediaquest/how-to/multiplayer')}>
+            <img class="feature-icon" src={url('/images/diaquest/icons/task.svg')} alt="" width="40" height="40" />
+            <h3>Multiplayer ready</h3>
+            <p>Listen-server and dedicated-server games work with no setup. The server owns story state; each player has their own quest log by default, and any quest can be marked Shared for the whole party.</p>
             <span class="card-more">How to →</span>
           </a>
         </div>
@@ -166,11 +204,11 @@ Your game
               <tr><th>Unreal Engine</th><td>5.8</td></tr>
               <tr><th>Plugin version</th><td>1.3.1</td></tr>
               <tr><th>Platforms</th><td>Win64, Mac, Linux</td></tr>
-              <tr><th>Modules</th><td>AreteDiaQuest, AreteDiaQuestGAS, AreteDiaQuestAI, AreteFlipbookWidgetsRuntime (runtime); AreteDiaQuestEditor, AreteFlipbookWidgetsEditor (editor)</td></tr>
+              <tr><th>Modules</th><td>AreteDiaQuest, AreteDiaQuestGAS, AreteDiaQuestAI, AreteDiaQuestExamples, AreteFlipbookWidgetsRuntime (runtime); AreteDiaQuestEditor, AreteFlipbookWidgetsEditor (editor)</td></tr>
               <tr><th>Engine plugin dependencies</th><td>Paper2D, GameplayAbilities, StateTree, GameplayStateTree (enabled automatically)</td></tr>
               <tr><th>Blueprint and C++</th><td>Both. Works in Blueprint-only projects when installed from Fab as an engine plugin.</td></tr>
-              <tr><th>Network replicated</th><td>No. Progress lives on the machine whose player makes it.</td></tr>
-              <tr><th>Includes</th><td>Arete Flipbook Widgets, a demo map with example dialogues, quests, Blueprints and widgets, and 25 automation tests</td></tr>
+              <tr><th>Network replicated</th><td>Yes. Server-authoritative; per-player quest logs, optional Shared quests.</td></tr>
+              <tr><th>Includes</th><td>Arete Flipbook Widgets, a demo map with example dialogues, quests, Blueprints and widgets, and 28 automation tests</td></tr>
               <tr><th>Price</th><td><span class="diaquest-pink">Placeholder:</span> set on the Fab listing</td></tr>
             </tbody>
           </table>

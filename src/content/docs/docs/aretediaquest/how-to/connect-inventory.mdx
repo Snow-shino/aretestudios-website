@@ -1,0 +1,65 @@
+---
+title: "How to: Connect Your Own Inventory, Stats and Rewards"
+description: Plug any inventory, currency, XP or stats system into Arete DiaQuest with the Quest Inventory, Quest Rewards and Player Stats interfaces, in Blueprint or C++.
+---
+
+<img class="doc-icon" src="../../../../images/diaquest/icons/quest-reporter.svg" alt="" width="56" height="56" />
+
+Arete DiaQuest has no inventory, money, XP or stats of its own. It asks your game through three small interfaces, so it works with whatever inventory system you already use: your own, one from Fab, or a GAS setup. Implement only the functions you need.
+
+## Your inventory: Quest Inventory
+
+Implement **Quest Inventory** on the player's pawn, controller, player state, or one of their components. DiaQuest finds it there. You can also register any object with **Set Inventory Provider** on the Arete Quest Subsystem.
+
+| Function | Used by |
+| --- | --- |
+| **Count Quest Items** | Collect Item (held items), Deliver Item, Has Item |
+| **Take Quest Items** | Deliver Item, Take Item. All or nothing |
+| **Give Quest Items** | Give Item |
+| **Get Quest Currency** | Has Currency |
+| **Change Quest Currency** | Give Currency and Take Currency (a negative amount takes). All or nothing |
+
+Each item function receives a **Quest Target**: how the objective or event names the item (**Match By** an Asset, a Class, a Gameplay Tag or a Name) plus that value. Answer in whichever form your inventory uses. An empty currency name means your usual currency; the editors call it by **Project Settings > Plugins > Arete DiaQuest > Currency Name**.
+
+When the player's items change, call **Notify Inventory Changed** on the Arete Quest Subsystem so Collect Item objectives recount.
+
+**Want a working reference?** The **Example Inventory (prototyping)** component implements Quest Inventory and Quest Rewards. The demo map uses it, and you can use it while prototyping until your real inventory is connected.
+
+No inventory yet? Collect Item objectives still advance from reports (for example a **Quest Reporter** on each pickup). Give and take events do nothing and log a warning until something implements Quest Inventory.
+
+### Recipe: a Blueprint inventory bridge
+
+1. Open the Blueprint that owns your inventory (or create an Actor Component Blueprint that talks to it).
+2. In **Class Settings > Implemented Interfaces**, add **Quest Inventory**.
+3. Open **Count Quest Items**. Look up the item from the Quest Target (for example by its Asset or Name) and return how many the player holds.
+4. Open **Take Quest Items** and **Give Quest Items**. Remove or add the items in your inventory and return true. Return false, and change nothing, when there are too few to take.
+5. Do the same for **Get Quest Currency** and **Change Quest Currency** if your game has money.
+6. Add the component to the player controller or pawn, and call **Notify Inventory Changed** from your inventory's "changed" event.
+
+Now a dialogue choice with **Has Item** and **Take Item**, or a quest with a **Deliver Item** objective, works against your inventory.
+
+## XP, stats and custom rewards
+
+Two more interfaces work the same way. They are found on the same actors, or you can register them with **Add Game Adapter** on the Arete Quest Subsystem (adapters added last are asked first; Set Inventory Provider still wins for items).
+
+| Interface | Function | Used by |
+| --- | --- | --- |
+| **Quest Rewards** | Give Quest Experience (Track, Amount) | **Give Experience**. An empty Track means the character; name other tracks yourself, such as a skill |
+| | Give Custom Quest Reward (Reward ID, Amount, Asset) | **Give Custom Reward**: titles, recipes, unlocks, reputation |
+| **Player Stats** | Get Quest Stat (Stat, Tag, returns Value) | The **Stat** condition ("Level at least 5"). False when the stat is unknown |
+| | Change Quest Stat (Stat, Tag, Amount) | **Change Stat**. A negative amount takes. All or nothing |
+
+A stat is named by a Name, a Gameplay Tag or both: answer whichever your game uses.
+
+**Using GAS?** Add the **GAS Player Stats** component to the player's pawn, controller or player state. It answers Player Stats from your attributes with no code. See [GAS and AI movement](../gas-ai/).
+
+## One bridge for the whole game (C++)
+
+1. Make a Game Instance Subsystem that implements Quest Inventory, Quest Rewards and Player Stats.
+2. In its `Initialize`, get the Arete Quest Subsystem with `Collection.InitializeDependency`, then call `SetInventoryProvider` and `AddGameAdapter` with `this`.
+3. Answer each function from your own inventory, XP and stats owners.
+4. Call `NotifyInventoryChanged` when the player's items change.
+
+In multiplayer, these functions are called on the server for the player concerned. Change state only where your game has authority. See [Multiplayer](../multiplayer/).
+
+More detail: [Blueprint and C++ integration](../../blueprint-cpp/).

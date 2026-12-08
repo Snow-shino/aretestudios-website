@@ -128,4 +128,4 @@ Editor scripts can use `UADQDialogueEditorLibrary` (for example `ConnectAlternat
 
 ## Multiplayer
 
-Progress lives on the machine whose player makes it, and events run there. Nothing is replicated yet.
+Story state is server-authoritative and replicated. Every player has their own quest log, flags, numbers and dialogue progress by default; tick **Shared (Multiplayer)** on a quest to share it with the party. Clients read their own subsystems as usual, and calls that change state are sent to the server. On the server, `UADQNetworkSubsystem` returns any player's stores (`GetPlayerQuests`, `GetPlayerStoryState`) and the Shared log (`GetSharedQuests`). Details: [Multiplayer](../how-to/multiplayer/).

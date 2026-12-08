@@ -15,6 +15,8 @@ It gives you:
 - Components that connect a level with no code: **Talk**, **Quest Reporter**, **ADQ Quest Area** and **Arete Dialogue Trigger**.
 - A prototype HUD (**Arete DiaQuest HUD**) with a dialogue box and quest log.
 - Saved story state: quest progress, lines said, choices picked, flags, numbers and tags.
+- A **Translations** window: spreadsheets for translators, imported back with one click.
+- Multiplayer: server-authoritative, per-player quests by default, optional Shared quests.
 
 The plugin owns quest and dialogue state. Your game tells it what happened, answers for items, money and stats through interfaces, and saves its data.
 
@@ -25,7 +27,7 @@ The plugin owns quest and dialogue state. Your game tells it what happened, answ
 | Plugin version | 1.3.1 |
 | Unreal Engine | 5.8 |
 | Platforms | Win64, Mac, Linux |
-| Network replicated | No |
+| Network replicated | Yes (server-authoritative, [details](./how-to/multiplayer/)) |
 
 ## Start Here
 
@@ -46,6 +48,8 @@ Step-by-step guides for each part of the plugin:
 - [Add text effects, typewriter and portraits](./how-to/rich-text-portraits/)
 - [Save progress and translate dialogue](./how-to/saving-localization/)
 - [Use GAS and AI movement](./how-to/gas-ai/)
+- [Connect your own inventory, stats and rewards](./how-to/connect-inventory/)
+- [Make it multiplayer](./how-to/multiplayer/)
 
 ## Reference
 

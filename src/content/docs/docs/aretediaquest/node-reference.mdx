@@ -61,7 +61,7 @@ How each objective recognizes its target is set by [Match By](../quest-system/#m
 | **Set Flag** | Remembers a fact by name, in saved games |
 | **Change Number** | Adds to, subtracts from or sets a named number, in saved games: counters, favor (`Favor.Neighbor`), karma |
 | **Change Gameplay Tag** | Remembers a tag, in saved games (not the player's ability tags) |
-| **Play Sound**, **Play Animation** | On the speaker, the player, a participant or tagged actors; this machine only |
+| **Play Sound**, **Play Animation** | On the speaker, the player, a participant or tagged actors. Run On defaults to Owning Client |
 | **Send Event to Actor** | The actor or a component implements **Event Receiver**, or has a custom event with that name and no inputs |
 | **Follow** | A character (the speaker by default) follows someone (the player by default) until told to stop; optionally teleports behind them when far |
 | **Stop Following** | Ends a Follow |
@@ -76,6 +76,9 @@ How each objective recognizes its target is set by [Match By](../quest-system/#m
 | **Apply Gameplay Effect (GAS)** | On an Ability System Component, at a level, with the speaker as instigator. Server only |
 | **Grant Ability (GAS)** | Gives an ability once. Server only |
 | **Send Gameplay Event (GAS)** | Triggers abilities that wait for the event tag |
+| **Set Language** | Switches the game's language (such as `es` or `pt-BR`), and optionally remembers it for the next start. For a language menu or a choice like "Speak Spanish" |
+
+**Run On (Multiplayer).** Every event has this in its advanced details: **Server** (the default; anything that changes game state), **Owning Client** (cosmetic effects; Play Sound and Play Animation default to this) or **Server and Owning Client**. In single player every event simply runs.
 
 ## Conditions
 
@@ -96,6 +99,7 @@ Every condition has **Invert (Not)**. With it on, the condition passes when it i
 | **Stat** | A Player Stats value is at least, at most or exactly a number ("Level at least 5"). False when the stat is unknown |
 | **Has Gameplay Tag (GAS)** | The actor's Ability System Component has all, any or none of the tags |
 | **Attribute (GAS)** | A GAS attribute compares to a number |
+| **Language Is** | The game is shown in this language (`es` also matches `es-MX`) |
 
 ## Your own
 
