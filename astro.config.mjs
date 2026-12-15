@@ -52,6 +52,7 @@ export default defineConfig({
                 { label: 'GAS & AI Movement', slug: 'docs/aretediaquest/how-to/gas-ai' },
                 { label: 'Connect Your Inventory', slug: 'docs/aretediaquest/how-to/connect-inventory' },
                 { label: 'Multiplayer', slug: 'docs/aretediaquest/how-to/multiplayer' },
+                { label: 'AI Assistants (MCP)', slug: 'docs/aretediaquest/how-to/ai-assistants' },
               ],
             },
             { label: 'Dialogue System', slug: 'docs/aretediaquest/dialogue-system' },
