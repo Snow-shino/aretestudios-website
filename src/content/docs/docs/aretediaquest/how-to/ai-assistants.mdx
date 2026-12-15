@@ -1,0 +1,142 @@
+---
+title: "How to: Use AI Assistants (MCP)"
+description: Let an AI assistant read, write and check Arete DiaQuest dialogue and quest assets in the Unreal editor through the Model Context Protocol (MCP).
+---
+
+import Shots from '../../../../../components/Shots.astro';
+
+:::note[New in 1.5.0]
+The AI tools arrive with Arete DiaQuest 1.5.0.
+:::
+
+Arete DiaQuest can let an AI assistant read and write your dialogue and quest assets while the editor is open. It speaks the **Model Context Protocol (MCP)**, so any assistant that supports MCP servers over HTTP can use it: coding agents in a terminal, AI features in code editors, and desktop chat apps.
+
+Ask in plain words, for example:
+
+- "List the quests in /Game/Quests and tell me which ones have problems."
+- "Write a short conversation for AD_Shopkeeper: a greeting, two choices (buy, leave) and a goodbye."
+- "Add a Collect Item objective to the second step of AQ_Herbs: bring 5 herbs."
+- "Only show the Yes choice if the player has the MetGuide flag."
+
+The tools run inside the editor, through the same code as the dialogue and quest editors, so what they make is what you would have made by hand.
+
+## Safety
+
+- **Off by default**, and the setting is saved for you only (it is not checked into the project).
+- **Only this computer** can connect: the server listens on `127.0.0.1` and refuses other machines and web pages.
+- **Read-only switch**: assistants can look and check, nothing more.
+- **Every change can be undone** with **Edit > Undo** (Ctrl+Z), one step per tool call, named "AI: ...".
+- **Nothing is written to disk** until the assistant calls `save` or you save. Close without saving to throw everything away.
+- Editor only: the module is not part of a packaged game.
+
+## Turn it on
+
+1. **Edit > Editor Preferences > Plugins > Arete DiaQuest AI Tools (MCP)** (Editor Preferences, not Project Settings: the switch is yours, not the project's).
+2. Tick **Enable AI Tools Server**. **Status** says Running and **Server Address** shows the address, `http://127.0.0.1:8790/mcp` by default.
+3. If Status says the port is in use, change **Port** and use that address instead.
+
+<Shots items={[
+  { src: '/images/diaquest/ai/settings.png', alt: 'Editor Preferences, Plugins, Arete DiaQuest AI Tools (MCP) with the server enabled', caption: 'Enable AI Tools Server. Status shows Running and the address to give your assistant.' },
+]} />
+
+## Connect your assistant
+
+Give your assistant the Server Address as an **HTTP** (also called "streamable HTTP") MCP server. The editor must be open for the tools to work.
+
+**Claude Code** (terminal):
+
+```bash
+claude mcp add --transport http diaquest http://127.0.0.1:8790/mcp
+```
+
+**Clients configured with a JSON file** (most code editors and agents; the file name depends on the client, for example `.mcp.json`, `.cursor/mcp.json` or `.vscode/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "diaquest": { "type": "http", "url": "http://127.0.0.1:8790/mcp" }
+  }
+}
+```
+
+Some clients call the key `servers` instead of `mcpServers`, or `streamable-http` instead of `http`: check your client's MCP page.
+
+**Clients that only start local programs** (stdio): bridge to the address with an MCP proxy such as `mcp-remote`:
+
+```json
+{
+  "mcpServers": {
+    "diaquest": { "command": "npx", "args": ["-y", "mcp-remote", "http://127.0.0.1:8790/mcp"] }
+  }
+}
+```
+
+Then ask the assistant something like "List my DiaQuest dialogues". It should call `list_assets`.
+
+## The tools
+
+| Tool | What it does |
+| --- | --- |
+| `list_assets` | Dialogue, quest, event, condition and objective assets, by kind, folder or name |
+| `get_dialogue` | A dialogue in full: speakers, lines (`Nodes`), choices, alternate starts, conditions, events and problems |
+| `get_quest` | A quest in full: settings, events and every node with its id, links, objectives, conditions and events |
+| `list_types` | Every condition, event and objective type (built in and Blueprint) with its settings and defaults |
+| `validate` | The problems the editor shows for a dialogue or quest |
+| `create_dialogue`, `edit_dialogue` | Make a dialogue (optionally all its speakers and lines at once) or change its settings |
+| `add_line`, `edit_line`, `delete_line` | Lines. `after` inserts a line after another one |
+| `add_choice`, `edit_choice`, `delete_choice` | Player choices on a line |
+| `connect` | Where Start, a line, a choice or an alternate start leads |
+| `add_alternate_start` | Begin somewhere else when conditions pass |
+| `create_quest`, `edit_quest` | Make a quest (Start → Step → Complete) or change its title, category, Shared and events |
+| `add_quest_node`, `edit_quest_node`, `delete_quest_node` | Steps, branches, stages, complete and failed nodes |
+| `connect_quest_nodes` | Next, If Failed, Yes and No links |
+| `add_objective`, `edit_objective`, `remove_objective` | A step's objectives (tasks) |
+| `add_condition`, `edit_condition`, `remove_condition` | Conditions on lines, choices, alternate starts, steps, branches and stages; `bInvert` flips one |
+| `add_event`, `edit_event`, `remove_event` | Events on lines (enter, complete, exit), choices, quest nodes (reached, finished) and the quest (start, complete, fail) |
+| `create_event_class`, `create_condition_class` | A new empty `AE_` or `DC_` Blueprint for you to fill in |
+| `arrange` | Tidy a graph, like the editor's Arrange button |
+| `save` | Save one asset, or every changed DiaQuest asset |
+| `open_in_editor` | Open an asset so you can watch |
+
+Fields use the property names the read tools show (`DialogueText`, `SpeakerID`, `bAutoContinue`, `QuestTitle`). Conditions, events and objectives are written as `{ "type": "Has Flag", "properties": { "Flag": "MetGuide" } }`, with any type name from `list_types`, including your own Blueprint types.
+
+A dialogue whose editor is open is closed and reopened around each change, so the graph you see is always the one saved. Quest graphs update in place.
+
+## Ready-made roles
+
+The server also offers six roles (MCP prompts). Clients show them as presets or slash commands, for example `/mcp__diaquest__dialogue_writer` in Claude Code. Each one tells the assistant how to do one job well with the tools; you fill in a line or two.
+
+| Role | Asks for | What it does |
+| --- | --- | --- |
+| `dialogue_writer` | asset, brief | Writes a whole conversation in a character's voice, validates it, shows you the script and saves when you agree |
+| `quest_designer` | asset, brief | Builds a quest from a brief: steps with objectives, branches, failure paths, rewards as events |
+| `continuity_checker` | path (optional) | Read-only: dead ends, unreachable lines, flags checked but never set, quests nothing starts |
+| `logic_wiring` | asset, rules | Turns rules such as "only if the player met the Guide" into conditions and events |
+| `localization_checker` | path, max_characters (optional) | Read-only: lines too long for the box, unclosed markup, empty or placeholder text |
+| `tutor` | topic (optional) | Opens the example content and explains it one idea at a time |
+
+In Read Only mode only the read-only roles (`continuity_checker`, `localization_checker`, `tutor`) are offered.
+
+The `dialogue_writer` role turned a one-line brief into this graph (Shopkeeper: a greeting, two choices, two goodbyes), checked and arranged:
+
+<Shots items={[
+  { src: '/images/diaquest/ai/result.png', alt: 'A Shopkeeper dialogue graph with a greeting, two choices and two goodbyes', caption: 'Written by the dialogue_writer role from a one-line brief.' },
+]} />
+
+## Your own types
+
+Blueprint conditions (`DC_`), events (`AE_`) and objectives appear in `list_types` with their editable variables, and assistants can add them like the built-in ones. C++ subclasses of `UADQCondition`, `UADQEvent` and `UADQObjective` appear too. Give variables **Instance Editable** and a tooltip: the tooltip is what the assistant reads.
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| The assistant cannot connect | The editor must be open with the server enabled. Check Status in Editor Preferences and the address (port) in your client |
+| Status says the port is in use | Another program uses it. Pick another Port and update your client |
+| The assistant sees no tools that change assets | Read Only is on |
+| "There is no asset at ..." | Use the path `list_assets` gives, such as `/Game/Dialogue/AD_Guide` |
+| Changes are gone after restarting | They were not saved: ask the assistant to call `save`, or save in the editor |
+
+The Output Log (category `LogADQMcp`) lists each tool call and why one failed.
+
+Automation tests: `AreteDiaQuest.MCP.*`, plus stress tests under `AreteDiaQuest.MCP.Stress.*` (large dialogues, hundreds of rapid calls, malformed input, read-only mode).
